@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.14.0 — Wrath Phase 1
+
+- Added natural Sin Wrath, dormant Seed of Wrath enchantment and enemy-bound awakening trial.
+- Added persistent blood and permanent health investment, always-on 10% max-HP/second self-drain (1 HP floor), raw-damage lifesteal and lethal overflow protection.
+- Exposed health and attack damage through ordinary attributes; registered syncable blood capacity and extraction attributes. Added basic server-synchronized HUD and H panel.
+- Added `/wrath invest <HP>` and `/wrath abandon`, server-side provisional balance configuration and pure calculation regression checks.
+- No new weapon attacks, Virtues, models, particles or deliberate changes to other Sins. Network protocol 16 requires matching client/server versions.
+
+
 ## 0.13.13 — Reconciled source baseline (2026-12-21)
 
 Documentation and repository synchronization only. The existing 0.13.13 development history was fast-forwarded to main; no gameplay code, save format, configuration or asset changes were made.

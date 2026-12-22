@@ -75,6 +75,7 @@ public final class SinMenuScreen extends Screen {
         if (sin == 1) renderGluttony(graphics, left, top, panelWidth);
         else if (sin == 2) renderPride(graphics, left, top, panelWidth);
         else if (sin == 3) renderGreed(graphics, left, top, panelWidth);
+        else if (sin == 4) renderWrath(graphics, left, top, panelWidth);
         else renderDormant(graphics, left, top, panelWidth);
 
         centered(graphics, "H or Esc to close", width / 2, top + panelHeight - 13, 0xFF7F7468);
@@ -184,6 +185,15 @@ public final class SinMenuScreen extends Screen {
         graphics.drawString(font, "G — OPEN POUCH OF MAMMON", second, y + 120, 0xFFFFD95A, false);
     }
 
+    private void renderWrath(GuiGraphics graphics, int left, int top, int width) {
+        int x = left + 14, y = top + 37;
+        graphics.drawString(font, "WRATH — Blood reserve", x, y, 0xFFE65353, false);
+        graphics.drawString(font, WrathHud.reserveText(), x, y + 18, 0xFFFFFFFF, false);
+        graphics.drawString(font, WrathHud.bonusText(), x, y + 32, 0xFFF1D4DA, false);
+        graphics.drawString(font, "Use /wrath invest <HP> to grow maximum health.", x, y + 50, 0xFFF1D4DA, false);
+        graphics.drawString(font, "G: weapon abilities not yet implemented", x, y + 64, 0xFFAAAAAA, false);
+    }
+
     private void renderDormant(GuiGraphics graphics, int left, int top, int width) {
         centered(graphics, "NO NATURAL SIN HAS AWAKENED", left + width / 2, top + 76, 0xFFB4AAA3);
         centered(graphics, "H remains dormant until a Sin claims your soul.", left + width / 2,
@@ -258,7 +268,7 @@ public final class SinMenuScreen extends Screen {
     }
 
     private static int accentFor(int sin) {
-        return sin == 1 ? 0xFF9B2335 : sin == 2 ? 0xFFE3B12B : sin == 3 ? 0xFFD8B642 : 0xFF4B4542;
+        return sin == 1 ? 0xFF9B2335 : sin == 2 ? 0xFFE3B12B : sin == 3 ? 0xFFD8B642 : sin == 4 ? 0xFFB52A39 : 0xFF4B4542;
     }
 
     private static ResourceLocation sigilFor(int sin) {

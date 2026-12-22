@@ -27,6 +27,7 @@ public final class SinCommands {
     private static int clear(ServerPlayer player) {
         SinData.NaturalSin old = SinData.selected(player);
         SinData.clear(player);
+        com.anthonyahellman.gluttony.wrath.WrathData.of(player).clearTrial();
         SoulEvents.refreshAttributes(player);
         AbilityHudSync.send(player);
         player.displayClientMessage(Component.literal("Cleared natural sin: " + old.name()

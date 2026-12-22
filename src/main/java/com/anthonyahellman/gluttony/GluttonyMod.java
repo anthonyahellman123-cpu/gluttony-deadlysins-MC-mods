@@ -22,6 +22,10 @@ public final class GluttonyMod {
         ModBlockEntities.BLOCK_ENTITIES.register(modBus);
         ModMenus.MENUS.register(modBus);
         ModParticles.PARTICLES.register(modBus);
+        com.anthonyahellman.gluttony.wrath.WrathRegistry.register(modBus);
+        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(
+                net.minecraftforge.fml.config.ModConfig.Type.SERVER,
+                com.anthonyahellman.gluttony.wrath.WrathConfig.SPEC);
         ModNetwork.register();
         modBus.addListener(this::addCreativeTabContents);
     }

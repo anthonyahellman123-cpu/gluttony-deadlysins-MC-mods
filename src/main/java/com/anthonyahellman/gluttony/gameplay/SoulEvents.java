@@ -77,10 +77,13 @@ public final class SoulEvents {
         GreedData.copy(oldPlayer, newPlayer);
         PrideData.copy(oldPlayer, newPlayer);
         SinData.copy(oldPlayer, newPlayer);
+        com.anthonyahellman.gluttony.wrath.WrathData.copy(oldPlayer, newPlayer);
+        if (event.isWasDeath()) com.anthonyahellman.gluttony.wrath.WrathData.of(newPlayer).clearTrial();
         event.getOriginal().invalidateCaps();
         applyAttributes(newPlayer, GluttonyData.of(newPlayer));
         PrideProgression.applyAttributes(newPlayer);
         GreedProgression.applyAttributes(newPlayer);
+        com.anthonyahellman.gluttony.wrath.WrathEvents.refresh(newPlayer);
         AbilityHudSync.send(newPlayer);
     }
 
@@ -90,6 +93,7 @@ public final class SoulEvents {
             applyAttributes(player, GluttonyData.of(player));
             PrideProgression.applyAttributes(player);
             GreedProgression.applyAttributes(player);
+        com.anthonyahellman.gluttony.wrath.WrathEvents.refresh(player);
             AbilityHudSync.send(player);
             AbilityHudSync.sendAppraisals(player);
         }
@@ -101,6 +105,7 @@ public final class SoulEvents {
             applyAttributes(player, GluttonyData.of(player));
             PrideProgression.applyAttributes(player);
             GreedProgression.applyAttributes(player);
+        com.anthonyahellman.gluttony.wrath.WrathEvents.refresh(player);
             AbilityHudSync.send(player);
         }
     }
@@ -109,6 +114,7 @@ public final class SoulEvents {
         applyAttributes(player, GluttonyData.of(player));
         PrideProgression.applyAttributes(player);
         GreedProgression.applyAttributes(player);
+        com.anthonyahellman.gluttony.wrath.WrathEvents.refresh(player);
     }
 
     private static void applyAttributes(ServerPlayer player, GluttonyData data) {

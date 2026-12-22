@@ -6,7 +6,7 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class ModNetwork {
-    private static final String VERSION = "15";
+    private static final String VERSION = "16";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(GluttonyMod.MOD_ID, "main"),
             () -> VERSION,
@@ -45,6 +45,9 @@ public final class ModNetwork {
         CHANNEL.registerMessage(10, BeelzebubVfxPacket.class,
                 BeelzebubVfxPacket::encode, BeelzebubVfxPacket::decode,
                 BeelzebubVfxPacket::handle);
+        CHANNEL.registerMessage(12, WrathStatePacket.class,
+                WrathStatePacket::encode, WrathStatePacket::decode, WrathStatePacket::handle,
+                java.util.Optional.of(net.minecraftforge.network.NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(11, DevourChargePacket.class,
                 DevourChargePacket::encode, DevourChargePacket::decode,
                 DevourChargePacket::handle);

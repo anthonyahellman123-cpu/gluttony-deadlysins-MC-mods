@@ -23,6 +23,8 @@ jobs:
           cache: gradle
       - name: Make Gradle executable
         run: chmod +x gradlew
+      - name: Wrath arithmetic regression
+        run: bash tests/wrath-math.sh
       - name: Build
         run: ./gradlew build --stacktrace
       - name: Upload mod JAR

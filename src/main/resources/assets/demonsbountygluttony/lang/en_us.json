@@ -9,5 +9,8 @@
   "container.demonsbountygluttony.pouch_of_mammon": "Pouch of Mammon",
   "key.categories.demonsbountygluttony": "The Roots of Sin",
   "key.demonsbountygluttony.sin_ability": "Sin Ability",
-  "key.demonsbountygluttony.sin_stats": "Sin Menu"
+  "key.demonsbountygluttony.sin_stats": "Sin Menu",
+  "enchantment.demonsbountygluttony.wrath_seed": "Seed of Wrath",
+  "attribute.demonsbountygluttony.blood_capacity": "Blood Capacity",
+  "attribute.demonsbountygluttony.blood_extraction": "Blood Extraction"
 }

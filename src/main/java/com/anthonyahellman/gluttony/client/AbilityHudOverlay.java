@@ -128,6 +128,12 @@ public final class AbilityHudOverlay {
 
         GuiGraphics graphics = event.getGuiGraphics();
         if (sin <= 0) return;
+        if (sin == 4) {
+            if (event.getOverlay().id().equals(net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.HOTBAR.id())) {
+                WrathHud.render(graphics, minecraft);
+            }
+            return;
+        }
         int size = 24;
         int x = graphics.guiWidth() / 2 + 98;
         int y = graphics.guiHeight() - 28;

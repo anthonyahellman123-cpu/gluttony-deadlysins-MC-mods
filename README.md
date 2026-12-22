@@ -1,14 +1,18 @@
 # The Roots of Sin
 
-**Current source and playable baseline: 0.13.13** · Minecraft 1.20.1 · Forge 47.4.10 · Java 17
+**Current source: 0.14.0 (Wrath Phase 1)** · Minecraft 1.20.1 · Forge 47.4.10 · Java 17
 
-Awaken one of the Deadly Sins and grow stronger through its own progression system. Gluttony, Pride and Greed are the currently implemented paths. The remaining Sins and Virtues are not part of this release.
+Awaken one of the Deadly Sins and grow stronger through its own progression system. Gluttony, Pride and Greed are the established paths; Wrath now has its initial blood and survival framework. The remaining Sins and Virtues are not implemented.
 
 ## Controls
 
 - **H:** Open the interface for your awakened Sin. Gluttony can select its unlocked abilities and set each ability's target filter to MOBS, BOTH or PLAYERS.
 - **G:** Invoke the selected Gluttony ability, cast Lucifer's Fall as Pride or open the Pouch of Mammon as Greed.
 - Only one natural Sin may be awakened at a time.
+
+## Wrath — Phase 1
+
+Enchant a compatible weapon with Seed of Wrath, hold it while an enemy brings you from above the critical threshold to below it, then kill that exact enemy while holding the same weapon. Healing is blocked during the trial; `/wrath abandon` cancels it. Once awakened, the H panel and HUD show your blood reserve. `/wrath invest <HP>` spends blood on permanent maximum HP. See [Wrath Phase 1](docs/WRATH_PHASE_1.md) for mechanics, provisional tuning, compatibility and test steps.
 
 ## Gluttony — Beelzebub
 

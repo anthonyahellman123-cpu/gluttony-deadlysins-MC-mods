@@ -11,7 +11,8 @@ public final class SinData {
         NONE,
         GLUTTONY,
         PRIDE,
-        GREED
+        GREED,
+        WRATH
     }
 
     private SinData() {}
