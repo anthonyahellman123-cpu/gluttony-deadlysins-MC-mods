@@ -32,7 +32,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 
-/** Server-authoritative, uncapped HP-reservation implementation of Devour. */
+/** Server-authoritative Devour: charge is limited by historical health, not a fixed tier cap. */
 @Mod.EventBusSubscriber(modid = GluttonyMod.MOD_ID)
 public final class Devour {
     public static final int UNLOCK_LEVEL = 50;
@@ -100,6 +100,7 @@ public final class Devour {
         return charge == null ? 0.0 : charge.committedHealth;
     }
 
+    /** Continuous bonus; displayed teeth use whole 20-HP increments but do not round extraction. */
     public static double extractionBonus(double committedHealth) {
         return Math.max(0.0, committedHealth) / HP_PER_TOOTH * EXTRACTION_BONUS_PER_TOOTH;
     }
@@ -131,6 +132,7 @@ public final class Devour {
                 continue;
             }
 
+            // Reserve grows independently of current HP; the successful bite settles the live HP cost.
             charge.committedHealth = Math.min(charge.chargeCapacity,
                     charge.committedHealth + HP_PER_TICK);
             applyChargingAttributes(player, true);
@@ -196,6 +198,7 @@ public final class Devour {
     }
 
     private static void consume(ServerPlayer player, LivingEntity target, double committedHealth) {
+        // Preserve the one-HP survival floor. Damage and extraction use the full committed reserve.
         double healthCost = Math.min(committedHealth, Math.max(0.0, player.getHealth() - SURVIVAL_FLOOR));
         double baseAttack = Math.max(0.0, player.getAttributeValue(Attributes.ATTACK_DAMAGE));
         float calculated = (float) Math.min(Float.MAX_VALUE,

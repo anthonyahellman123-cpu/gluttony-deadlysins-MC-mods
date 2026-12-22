@@ -109,6 +109,7 @@ public final class Beelzebub {
         AbilityHudSync.send(player);
     }
 
+    /** Scale the aura with live maximum health; retain the technical query-radius limit. */
     public static double radius(ServerPlayer player) {
         double growth = Math.max(0.0, player.getMaxHealth() - 20.0);
         double radius = BASE_RADIUS + HEALTH_RADIUS_FACTOR * Math.sqrt(growth);

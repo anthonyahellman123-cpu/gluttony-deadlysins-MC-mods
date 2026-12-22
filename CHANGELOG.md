@@ -1,0 +1,24 @@
+# Changelog
+
+## 0.13.13 — Reconciled source baseline (2026-12-21)
+
+Documentation and repository synchronization only. The existing 0.13.13 development history was fast-forwarded to main; no gameplay code, save format, configuration or asset changes were made.
+
+### Recovered changes since main's 0.11.3 baseline
+
+- Greed: completed resource-family defaults and expanded recipe/transformation appraisal coverage; removed the unfinished customer Market path.
+- Pride: replaced the dash with Lucifer's Fall, including charge stages, live-health damage sequencing, expanding shock fronts and trial-specific effects.
+- Gluttony: selectable abilities with per-ability target filtering; server-controlled Devour charging, growing maw, teeth and extraction bonus; Soul Siphon and Beelzebub effects.
+- Interface: synchronized ability displays, updated particle presentation and Sin panel sigil watermark.
+
+### Documentation
+
+- Updated the README to describe the actual recovered 0.13.13 implementation.
+- Clarified source comments for ability charge, extraction and appraisal-related behavior.
+- Updated Greed implementation notes to distinguish resource-family defaults and the unavailable customer Market from earlier plans.
+
+### Validation
+
+The original recovered source commit `3ddeb62f21b5e9013386099650687b9143781b89` passed the GitHub Actions Java 17 Gradle build. The uploaded JAR's Devour bytecode was compared with its recovered source. This documentation pass does not claim a new runtime or binary-equivalence test.
+
+No version bump: gameplay remains 0.13.13.

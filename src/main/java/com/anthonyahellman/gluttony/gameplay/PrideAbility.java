@@ -49,6 +49,7 @@ public final class PrideAbility {
 
     private PrideAbility() {}
 
+    /** Snapshot the stored charge stage and start an airborne descent. */
     public static void tryCast(ServerPlayer player) {
         if (SinData.selected(player) != SinData.NaturalSin.PRIDE) {
             return;
@@ -140,7 +141,7 @@ public final class PrideAbility {
         }
         if (stage >= 1) {
             // Component 2: the normal expanding aftershock — 25% of the HP
-            // missing after the landing dome has resolved.
+            // missing when the wave hits, plus half of Pride's live Attack Damage.
             addWave(player, shockwaveRadius, 4L, 0, scale);
             if (PrideData.of(player).complete(PrideData.Trial.WARDEN)) {
                 // Components 3 and 4: Warden-unlocked missing-HP echoes.

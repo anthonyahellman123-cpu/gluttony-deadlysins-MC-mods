@@ -50,6 +50,7 @@ public final class PrideData {
         return count(trial) >= trial.required;
     }
 
+    /** Lifetime conquests keep increasing even after a trial's display counter reaches its requirement. */
     public boolean increment(Trial trial) {
         int old = count(trial);
         tag.putLong(TOTAL_CONQUESTS, totalConquests() + 1L);

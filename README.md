@@ -1,32 +1,73 @@
 # The Roots of Sin
 
-A Forge 1.20.1 Minecraft mod built around accepting the sin of Gluttony, harvesting souls, and permanently extracting a portion of defeated enemies' strength.
+**Current source and playable baseline: 0.13.13** · Minecraft 1.20.1 · Forge 47.4.10 · Java 17
 
-## Prototype loop
+Awaken one of the Deadly Sins and grow stronger through its own progression system. Gluttony, Pride and Greed are the currently implemented paths. The remaining Sins and Virtues are not part of this release.
 
-1. Craft and eat the Cursed Apple to open yourself to Gluttony.
-2. Kill non-player mobs to harvest souls.
-3. Grow Gluttony levels from lifetime souls.
-4. Permanently extract max health and attack damage according to the current level.
+## Controls
 
-Eating the apple begins a dangerous awakening: saturation is stripped away and hunger rapidly drains until the player secures their first non-player kill. Use `/gluttony stats` to inspect awakening state, progression, extraction efficiency, and consumed attributes.
+- **H:** Open the interface for your awakened Sin. Gluttony can select its unlocked abilities and set each ability's target filter to MOBS, BOTH or PLAYERS.
+- **G:** Invoke the selected Gluttony ability, cast Lucifer's Fall as Pride or open the Pouch of Mammon as Greed.
+- Only one natural Sin may be awakened at a time.
 
-Gluttony uses one evolving Sin Ability key. Level 10 unlocks Soul Siphon, a single-target soul-only burst. Level 50 evolves it into Devour, which deals a stronger burst and permanently extracts part of each unique body. Level 100 evolves it into Beelzebub, a toggleable eight-block Cloud of Despair that consumes current souls while damaging, siphoning, and extracting nearby living creatures.
+## Gluttony — Beelzebub
 
-The Sin Stats key (H by default) toggles an in-game Gluttony panel showing level, current and lifetime souls, the active ability stage, and permanently consumed health and attack.
+Eat the Cursed Apple and secure your first non-player kill to stabilize the awakening. Ordinary mob kills grant souls and permanently extract maximum health and attack damage. Lifetime souls determine the level (maximum 100); acquired attributes continue accumulating beyond that level. The current implementation stores extracted health and attack, not a separate armor or attack-speed pool.
 
-## Pride slice
+| Ability | Unlock | Behavior in 0.13.13 |
+| --- | --- | --- |
+| Soul Siphon | Level 10 | Arms the next three qualifying hits for ten seconds. Grants 1.5 bonus souls per HP consumed. |
+| Devour | Level 50 | Press G to lock a target and charge; press again to release the bite. |
+| Beelzebub | Level 100 | Toggle the Cloud of Despair, a health-scaled aura that spends souls and extracts from surrounding targets. |
 
-Pride is awakened by eating Pride's Sol, crafted from an apple and four Nether Stars. Pride deals reduced damage to ordinary creatures and increased damage to bosses. Its progression consists of four independent supremacy trials: 12 Ender Dragons, 8 Withers, 4 Elder Guardians, and 2 Wardens. Every recorded boss grants +2 maximum health and +1 base attack damage; completing a trial grants +10 health and +5 attack. Difficulty-weighted boss damage reaches 200% after all four trials.
+### Devour
 
-After four recorded bosses, the shared Sin Ability key unlocks Sovereign's Advance, a weapon-hit dash. Completed trials add Grounding, healing suppression, underwater control, and an unstoppable impact. Completing all trials evolves it into Absolute Domination: successful hits grant regeneration and open a one-second auto-targeted follow-up that deals maximum-health damage.
+- Charge reserves 1 HP per server tick, up to historical Gluttony maximum health minus 1. This reserve is tracked separately from live HP.
+- Charging grants 85% incoming damage reduction, knockback resistance and restricted movement; incoming damage reduces the committed reserve.
+- Each 20 committed HP adds one displayed tooth and +10% extraction effectiveness. The multiplier is continuous: `1 + committedHP / 200`.
+- The bite uses live attack damage plus committed HP. On a successful hit, the player pays up to the committed HP from current health without falling below 1 HP.
+- Stat extraction uses actual HP consumed, rather than overkill damage. The growing maw and HUD visualize charge and extraction; visible teeth are capped at 120 for rendering, not extraction.
+- Losing the target cancels the charge. The HUD and effects are synchronized from the server.
 
-The reusable Sin Ability HUD slot changes its icon and color for the player's awakened sin. It displays the server-authoritative radial cooldown to tenths of a second and switches to a bright recast indicator during Absolute Domination's follow-up window.
+### Beelzebub
 
-Pride's Sol uses a dedicated solar apple texture with a white-gold radiant core and restrained amber-orange edges.
+The cloud spends one soul per pulse (every 10 ticks) and stops if it cannot pay. Its radius is `6 + 1.25 * sqrt(max(0, maxHP - 20))`, with a technical maximum of 512 blocks. A target's first successful bite per activation deals 10% of maximum HP; subsequent damage uses attack damage and accumulated extracted health.
 
-Developer commands include `/sin clear`, Pride trial grant/complete/reset controls, and a full completion shortcut. Clearing a natural sin preserves its progression while immediately removing its active attributes and HUD state.
+Use `/gluttony stats` to inspect progression.
 
-Grounded pulls flying targets down until terrain or collision support is reached, then pins vertical movement without forcing them through blocks. Ender Dragons use heightmap-aware bounding-box correction to remain above the terrain surface.
+## Pride — Lucifer
 
-Only one natural sin may be awakened per player. Optional mod integrations enhance classification but are never required for the base progression.
+Pride's Sol is crafted using an apple and four Nether Stars. Conquests reward +2 maximum health and +1 attack damage; completing a trial adds another +10 HP and +5 attack damage.
+
+| Supremacy trial | Required kills | Effect on Lucifer's Fall |
+| --- | ---: | --- |
+| Ender Dragon | 12 | Grounding |
+| Wither | 8 | Regeneration removal and healing suppression |
+| Elder Guardian | 4 | Underwater pull |
+| Warden | 2 | Two additional aftershocks |
+
+Conquests continue accumulating after individual trial counters are completed.
+
+**Lucifer's Fall** replaces the old dash. It unlocks after four boss conquests, begins while airborne and drives the player toward the ground. Passive charge grows through stages 0–V, with one stage every 30 seconds (150 seconds to full charge in this build). Casting spends the stored charge.
+
+The landing impact uses 25% target maximum HP plus 50% live attack damage. Stage I and above add an expanding aftershock based on 25% missing HP plus 50% live attack damage. Completing the Warden trial adds 10% and 5% missing-HP echoes. Height and charge multiply these components; missing HP is evaluated when each wave reaches the target.
+
+## Greed — Mammon
+
+Awaken through the Coin of Mammon. Use the Pouch of Mammon to divest appraised items into Avarice and purchase core, premium and pinnacle upgrades. The Vault holds invested assets for periodic returns; the Coffer consumes items for an appraisal-based payout.
+
+Appraisals use explicit values, reliable recipe paths and six resource-family fallbacks. Unresolved items are not silently sold or destroyed. The separate customer Market is not implemented in this baseline.
+
+See [Greed's design specification and implementation notes](docs/GREED_SPEC.md) for the economy and upgrade rules.
+
+## Development
+
+Build with Java 17 from the repository root:
+
+```sh
+./gradlew build
+```
+
+On Windows use `gradlew.bat build`. JAR output is in `build/libs/`. GitHub Actions also builds the project for changes to main and pull requests targeting main.
+
+Keep source, version number and compiled JAR aligned: commit and push the corresponding source before delivering a build. See [CHANGELOG.md](CHANGELOG.md) for the recovered baseline and documentation history.

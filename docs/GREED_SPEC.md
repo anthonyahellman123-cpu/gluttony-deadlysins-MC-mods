@@ -1,6 +1,6 @@
 # Greed / Mammon Canon and Implementation Status
 
-This file records locked Greed decisions. Missing or ambiguous behavior remains **TBD** and must not be invented.
+This file records locked Greed decisions and the 0.13.13 implementation status. Missing or ambiguous design behavior remains **TBD** and must not be invented. Shipped implementation defaults are documented separately from future balance decisions.
 
 ## Controls and identity
 
@@ -77,9 +77,7 @@ All three Pinnacles are passive, capped at Level 5, and add no keybinds.
 - `/greed appraise` reports item ID, status, exact decimal value, source, recipe when applicable, tier, or the explicit
   unresolved reason `NO_SUPPORTED_VALUE_PATH`.
 - Unresolved items show `VALUE TBD`, cannot be Divested or Vaulted, and safely jam destructive liquidation.
-- Beef and Leather remain intentionally unresolved until a deterministic source or locked override is specified:
-  Beef has no supported value-producing crafting path, while Leather's vanilla Rabbit Hide recipe begins from another
-  unresolved item. No placeholder values are invented for either item.
+- Earlier builds reported Beef and Leather as unresolved. In 0.13.13, classified resources can instead receive a shipped family default, and reliable recipe paths can derive additional values. Inspect `/greed appraise` for the authoritative result.
 
 ### Resource families
 
@@ -94,8 +92,7 @@ ordinary Mob Drop outranks Crop/Natural Resource. Explicit anchors/overrides rem
   especially boss-exclusive materials, without relying on display-name guesses.
 - A specific material tag such as `forge:ingots/copper` may propagate a value only when every already-valued member
   unanimously agrees. Generic umbrella tags with mixed values never propagate a price.
-- Optional datapack `family_values` can seed a family after its baseline is intentionally designed. The mod ships with
-  no family baseline constants because Mob Drop, Boss Drop, Ingot, Ore, Crop, and Wood prices are currently TBD.
+- Datapack `family_values` seed unresolved classified resources. The shipped 0.13.13 defaults are Crop 0.5, Mob Drop 0.5, Boss Drop 100, Ingot 2, Ore 1 and Wood 2 Avarice. These are implementation defaults, not a declaration that future balance is finalized.
 - Classification without a safe seed reports `RESOURCE_FAMILY_VALUE_TBD`, remains unsellable/unvaultable, and exposes
   the family in tooltips and `/greed appraise`. Items with no classification or supported path continue to report
   `NO_SUPPORTED_VALUE_PATH`.
@@ -154,8 +151,7 @@ Recipe:
   and Contract status.
 - Closing never sells. `DIVEST ASSETS` explicitly confirms, destroys the submitted items, and pays their full appraisal.
 - The final lower button label is `SELL ITEMS`.
-- Non-Greed customers may eventually buy stock at 50% appraisal using physical Minecraft resources.
-  Greed players cannot buy from any Greed Market. Exact payment resources and customer UI remain TBD.
+- Future design only: non-Greed customers may eventually buy stock at 50% appraisal using physical Minecraft resources. Greed players would not be eligible. The unfinished customer Market is absent from 0.13.13; exact payment resources and customer UI remain TBD.
 
 ## Implementation status
 
@@ -164,6 +160,6 @@ Recipe:
 - Locked anchors, hybrid recipe derivation, arbitrage-safe cheapest paths, five Asset Tiers, split server/client
   authorities, and source-aware diagnostics: implemented in 0.11.2.
 - Six-family classification, deterministic material-tag equivalence, datapack family extension tags, family seed hooks,
-  and family-aware diagnostics: implemented in 0.11.3. Family balance constants remain intentionally TBD.
+  and family-aware diagnostics: implemented in 0.11.3. Later builds supplied family defaults and expanded reliable transformation paths; see the resource-family section.
 - Vault block, owner persistence, slot purchasing, tier rules, payouts, diversification, and UI: implemented in 0.11.0.
-- Customer Market transactions and visual/sound polish remain later work because their exact rules are still TBD.
+- Customer Market transactions remain unimplemented in 0.13.13. Further economic balance and visual/sound polish remain future work.

@@ -5,6 +5,7 @@ import net.minecraft.util.Mth;
 /** Shared, dedicated-server-safe tuning values for Lucifer's Fall. */
 public final class PrideFallTuning {
     public static final int MAX_STAGE = 5;
+    // One stage every 30 seconds at 20 TPS; five stages take 150 seconds.
     public static final int CHARGE_STAGE_TICKS = 20 * 30;
     public static final int MAX_CHARGE_TICKS = CHARGE_STAGE_TICKS * MAX_STAGE;
 

@@ -28,6 +28,7 @@ public final class SoulSiphon {
 
     private SoulSiphon() {}
 
+    /** Prime three qualifying hits for ten seconds; this grants souls, not direct stat extraction. */
     public static void arm(ServerPlayer player) {
         GluttonyData data = GluttonyData.of(player);
         if (SinData.selected(player) != SinData.NaturalSin.GLUTTONY || !data.active()
