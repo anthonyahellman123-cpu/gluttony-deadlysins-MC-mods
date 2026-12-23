@@ -19,6 +19,7 @@ public final class SinMenuScreen extends Screen {
     private static final ResourceLocation GLUTTONY = sigil("gluttony");
     private static final ResourceLocation PRIDE = sigil("pride");
     private static final ResourceLocation GREED = sigil("greed");
+    private final Button[] wrathButtons = new Button[5];
     private final Button[] gluttonyAbilityButtons = new Button[3];
     private final Button[][] gluttonyTargetButtons = new Button[3][3];
 
@@ -27,6 +28,19 @@ public final class SinMenuScreen extends Screen {
     @Override
     protected void init() {
         super.init();
+        if (AbilityHudOverlay.sinId() == 4) {
+            int panelWidth = Math.min(width - 24, 600);
+            int panelHeight = Math.min(height - 24, 310);
+            int left = (width - panelWidth)/2, top=(height-panelHeight)/2;
+            int step=Math.max(17,Math.min(25,(panelHeight-78)/5));
+            for (int i=0;i<5;i++) {
+                final int id=i;
+                wrathButtons[i]=addRenderableWidget(Button.builder(Component.literal(WrathHud.upgrade(id)), b ->
+                        ModNetwork.CHANNEL.sendToServer(new com.anthonyahellman.gluttony.network.WrathActionPacket(id)))
+                        .bounds(left+10,top+60+i*step,panelWidth-20,step-2).build());
+            }
+            return;
+        }
         if (AbilityHudOverlay.sinId() != 1) return;
         int panelWidth = Math.min(width - 24, 600);
         int panelHeight = Math.min(height - 24, 310);
@@ -186,12 +200,14 @@ public final class SinMenuScreen extends Screen {
     }
 
     private void renderWrath(GuiGraphics graphics, int left, int top, int width) {
-        int x = left + 14, y = top + 37;
-        graphics.drawString(font, "WRATH — Blood reserve", x, y, 0xFFE65353, false);
-        graphics.drawString(font, WrathHud.reserveText(), x, y + 18, 0xFFFFFFFF, false);
-        graphics.drawString(font, WrathHud.bonusText(), x, y + 32, 0xFFF1D4DA, false);
-        graphics.drawString(font, "Use /wrath invest <HP> to grow maximum health.", x, y + 50, 0xFFF1D4DA, false);
-        graphics.drawString(font, "G: weapon abilities not yet implemented", x, y + 64, 0xFFAAAAAA, false);
+        graphics.drawString(font, WrathHud.reserveText(), left+10,top+29,0xFFFFCCCC,false);
+        graphics.drawString(font, WrathHud.bonusText(), left+10,top+41,0xFFF1D4DA,false);
+        for (int i=0;i<5;i++) {
+            if (wrathButtons[i]!=null) {
+                wrathButtons[i].setMessage(Component.literal(WrathHud.upgrade(i)));
+                wrathButtons[i].active=WrathHud.affordable(i);
+            }
+        }
     }
 
     private void renderDormant(GuiGraphics graphics, int left, int top, int width) {

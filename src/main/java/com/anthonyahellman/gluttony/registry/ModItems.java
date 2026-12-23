@@ -14,5 +14,6 @@ public final class ModItems {
     public static final RegistryObject<Item> CURSED_APPLE = ITEMS.register("cursed_apple", CursedAppleItem::new);
     public static final RegistryObject<Item> PRIDE_SOL = ITEMS.register("pride_sol", PrideSolItem::new);
     public static final RegistryObject<Item> COIN_OF_MAMMON = ITEMS.register("coin_of_mammon", CoinOfMammonItem::new);
+    public static final RegistryObject<Item> WRATH_APPLE = ITEMS.register("wrath_apple", com.anthonyahellman.gluttony.item.WrathAppleItem::new);
     private ModItems() {}
 }

@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FSF",
+    "PAP",
+    "HPH"
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:rotten_flesh"
+    },
+    "S": {
+      "item": "minecraft:nether_star"
+    },
+    "P": [
+      {
+        "type": "forge:partial_nbt",
+        "item": "minecraft:potion",
+        "nbt": {
+          "Potion": "minecraft:healing"
+        }
+      },
+      {
+        "type": "forge:partial_nbt",
+        "item": "minecraft:potion",
+        "nbt": {
+          "Potion": "minecraft:strong_healing"
+        }
+      }
+    ],
+    "A": {
+      "item": "minecraft:enchanted_golden_apple"
+    },
+    "H": {
+      "item": "minecraft:shulker_shell"
+    }
+  },
+  "result": {
+    "item": "demonsbountygluttony:wrath_apple"
+  }
+}

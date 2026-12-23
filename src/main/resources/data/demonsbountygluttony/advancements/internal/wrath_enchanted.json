@@ -1,0 +1,7 @@
+{
+  "criteria": {
+    "enchanted": {
+      "trigger": "minecraft:enchanted_item"
+    }
+  }
+}

@@ -51,7 +51,7 @@ public final class ClientForgeEvents {
             else if (minecraft.screen == null) {
                 ModNetwork.CHANNEL.sendToServer(new SinAbilityPacket(SinAbilityPacket.PRESS, 0));
             }
-        } else if (abilityHeld) {
+        } else if (!down && abilityHeld) {
             abilityHeld = false;
         }
         while (ClientModEvents.SIN_STATS.consumeClick()) {
@@ -59,6 +59,17 @@ public final class ClientForgeEvents {
             if (minecraft.screen instanceof SinMenuScreen) minecraft.setScreen(null);
             else if (minecraft.screen == null) minecraft.setScreen(new SinMenuScreen());
         }
+    }
+
+    @SubscribeEvent
+    public static void attackInput(net.minecraftforge.client.event.InputEvent.InteractionKeyMappingTriggered event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (!event.isAttack() || mc.player == null || mc.screen != null || AbilityHudOverlay.sinId() != 4 ||
+                !WrathHud.slash() || !com.anthonyahellman.gluttony.wrath.WrathEvents.owned(mc.player, mc.player.getMainHandItem())) return;
+        event.setCanceled(true);
+        event.setSwingHand(false);
+        ModNetwork.CHANNEL.sendToServer(new com.anthonyahellman.gluttony.network.WrathActionPacket(
+                com.anthonyahellman.gluttony.network.WrathActionPacket.SWING));
     }
 
     @SubscribeEvent

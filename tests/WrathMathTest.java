@@ -1,28 +1,24 @@
 import com.anthonyahellman.gluttony.wrath.WrathMath;
-
 public class WrathMathTest {
-    static void eq(double expected, double actual) {
-        if (Math.abs(expected - actual) > 1e-8 || !Double.isFinite(actual)) throw new AssertionError(expected + " != " + actual);
+    static void eq(double expected,double actual) {
+        if (!Double.isFinite(actual)||Math.abs(expected-actual)>1e-8) throw new AssertionError(expected+" != "+actual);
     }
-    static void yes(boolean b) { if (!b) throw new AssertionError("unexpected result"); }
+    static void yes(boolean b) { if(!b) throw new AssertionError("condition"); }
     public static void main(String[] args) {
-        eq(0.1, WrathMath.drain(20, 20, 0.005));
-        eq(0.05, WrathMath.drain(1.05, 100, 0.005));
-        eq(0, WrathMath.drain(1, 100, 0.005));
-        eq(0, WrathMath.drain(0.5, 100, 0.005));
-        eq(5, WrathMath.drain(1000, 1000, 0.005));
-        eq(10, WrathMath.gain(100, 0.1));
-        eq(0, WrathMath.gain(-10, 0.1));
-        eq(2, WrathMath.attack(20, 20, 0.1, 0.1));
-        eq(3.9, WrathMath.attack(1, 20, 0.1, 0.1));
-        var nonlethal = WrathMath.protect(10, 5, 100, 2);
-        yes(!nonlethal.saved()); eq(5, nonlethal.damage()); eq(0, nonlethal.cost());
-        var lethal = WrathMath.protect(10, 30, 100, 2);
-        yes(lethal.saved()); eq(9, lethal.damage()); eq(42, lethal.cost());
-        var exact = WrathMath.protect(1, 4, 8, 2);
-        yes(exact.saved()); eq(0, exact.damage()); eq(8, exact.cost());
-        var failed = WrathMath.protect(10, 70, 100, 2);
-        yes(!failed.saved()); eq(70, failed.damage()); eq(100, failed.cost());
-        System.out.println("Wrath arithmetic regression passed.");
+        eq(25,WrathMath.MB_PER_HP);
+        eq(0,WrathMath.drain(1,100,.1));
+        eq(.05,WrathMath.drain(1.05,100,.1));
+        for(int tier=0;tier<5;tier++) eq(.1,WrathMath.drainFraction(tier)*20*(5-tier));
+        eq(.2,WrathMath.drain(20,20,.01));
+        eq(4.75,WrathMath.attack(1,20,.25));
+        eq(.95,WrathMath.missingFraction(1,20));
+        eq(23.75,WrathMath.gain(100,.95*.25));
+        eq(0,WrathMath.gain(-1,.25));
+        var a=WrathMath.protect(10,5,1000,2); yes(!a.saved());eq(0,a.cost());
+        var b=WrathMath.protect(10,25,1000,2);yes(b.saved());eq(9,b.damage());eq(800,b.cost());
+        var c=WrathMath.protect(1,4,200,2);yes(c.saved());eq(0,c.damage());eq(200,c.cost());
+        var d=WrathMath.protect(10,25,799,2);yes(!d.saved());eq(799,d.cost());
+        eq(2000,WrathMath.price(500,500,3));
+        System.out.println("Wrath Phase 2 arithmetic regression passed.");
     }
 }

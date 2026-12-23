@@ -36,6 +36,7 @@ public final class GluttonyMod {
             event.accept(ModItems.CURSED_APPLE);
             event.accept(ModItems.PRIDE_SOL);
             event.accept(ModItems.COIN_OF_MAMMON);
+            event.accept(ModItems.WRATH_APPLE);
         }
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(ModBlocks.COFFER_OF_AVARICE_ITEM);

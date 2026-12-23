@@ -36,7 +36,8 @@ public record SinAbilityPacket(int action, int chargeTicks) {
                 case GLUTTONY -> gluttony(player, packet);
                 case PRIDE -> { if (packet.action == PRESS) PrideAbility.tryCast(player); }
                 case GREED -> { if (packet.action == PRESS) openPouch(player); }
-                case WRATH, NONE -> { }
+                case WRATH -> { if (packet.action == PRESS) com.anthonyahellman.gluttony.wrath.WrathSlash.toggle(player); }
+                case NONE -> { }
             }
         });
         context.setPacketHandled(true);

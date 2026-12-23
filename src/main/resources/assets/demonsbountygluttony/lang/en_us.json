@@ -1,7 +1,7 @@
 {
   "item.demonsbountygluttony.cursed_apple": "Cursed Apple",
   "item.demonsbountygluttony.pride_sol": "Pride's Sol",
-  "item.demonsbountygluttony.coin_of_mammon": "Coin of Mammon",
+  "item.demonsbountygluttony.coin_of_mammon": "Apple of Mammon",
   "block.demonsbountygluttony.coffer_of_avarice": "Coffer of Avarice",
   "block.demonsbountygluttony.greeds_vault": "Greed's Vault",
   "container.demonsbountygluttony.coffer_of_avarice": "Coffer of Avarice",
@@ -12,5 +12,7 @@
   "key.demonsbountygluttony.sin_stats": "Sin Menu",
   "enchantment.demonsbountygluttony.wrath_seed": "Seed of Wrath",
   "attribute.demonsbountygluttony.blood_capacity": "Blood Capacity",
-  "attribute.demonsbountygluttony.blood_extraction": "Blood Extraction"
+  "attribute.demonsbountygluttony.blood_extraction": "Blood Extraction",
+  "item.demonsbountygluttony.wrath_apple": "Wrath's Apple",
+  "fluid_type.demonsbountygluttony.blood": "Blood"
 }

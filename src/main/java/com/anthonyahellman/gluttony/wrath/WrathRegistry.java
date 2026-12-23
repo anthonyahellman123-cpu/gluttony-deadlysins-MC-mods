@@ -31,6 +31,7 @@ public final class WrathRegistry {
             () -> new RangedAttribute("attribute.demonsbountygluttony.blood_extraction", 0, 0, Double.MAX_VALUE).setSyncable(true));
 
     public static void register(IEventBus bus) {
+        WrathFluid.register(bus);
         ENCHANTMENTS.register(bus);
         ATTRIBUTES.register(bus);
         bus.addListener(WrathRegistry::addAttributes);
@@ -53,6 +54,8 @@ public final class WrathRegistry {
         }
         @Override public boolean canEnchant(ItemStack stack) { return eligible(stack); }
         @Override public boolean canApplyAtEnchantingTable(ItemStack stack) { return eligible(stack); }
+        @Override public boolean isDiscoverable() { return false; }
+        @Override public boolean isTradeable() { return false; }
         @Override public int getMinCost(int level) { return 25; }
         @Override public int getMaxCost(int level) { return 60; }
         @Override public int getMaxLevel() { return 1; }

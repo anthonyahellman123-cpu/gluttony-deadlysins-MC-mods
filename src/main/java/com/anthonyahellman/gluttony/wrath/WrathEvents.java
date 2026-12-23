@@ -34,18 +34,18 @@ import java.util.UUID;
 
 @Mod.EventBusSubscriber(modid = GluttonyMod.MOD_ID)
 public final class WrathEvents {
-    private static final String WEAPON_ID = "RootsOfSinWrathWeapon";
-    private static final String OWNER = "RootsOfSinWrathOwner";
+    public static final String WEAPON_ID = "RootsOfSinWrathWeapon";
+    public static final String OWNER = "RootsOfSinWrathOwner";
     private static final UUID HEALTH = UUID.fromString("3da8a610-5745-47b9-b343-030b3bb7905e");
     private static final UUID ATTACK = UUID.fromString("3da8a610-5745-47b9-b343-030b3bb7905f");
     private static final UUID CAPACITY = UUID.fromString("3da8a610-5745-47b9-b343-030b3bb79060");
     private static final UUID EXTRACTION = UUID.fromString("3da8a610-5745-47b9-b343-030b3bb79061");
 
     private WrathEvents() {}
-    private static boolean active(ServerPlayer p) {
+    public static boolean active(ServerPlayer p) {
         return SinData.selected(p) == SinData.NaturalSin.WRATH;
     }
-    private static boolean playable(ServerPlayer p) {
+    public static boolean playable(ServerPlayer p) {
         return p.isAlive() && !p.isCreative() && !p.isSpectator();
     }
     private static boolean seed(ItemStack item) {
@@ -57,6 +57,13 @@ public final class WrathEvents {
     }
     public static double capacity(ServerPlayer p) { return value(p, WrathRegistry.CAPACITY.get()); }
 
+    public static long now(ServerPlayer p) { return p.server.overworld().getGameTime(); }
+    public static boolean owned(net.minecraft.world.entity.player.Player p, ItemStack item) {
+        CompoundTag tag = item.getTag();
+        return tag != null && tag.hasUUID(OWNER) && tag.hasUUID(WEAPON_ID)
+                && tag.getUUID(OWNER).equals(p.getUUID());
+    }
+
     /** Stable UUIDs avoid additive stacking; recalc live HP for equipment and external effects. */
     public static void refresh(ServerPlayer p) {
         boolean wrath = active(p);
@@ -64,11 +71,12 @@ public final class WrathEvents {
         modifier(p, Attributes.MAX_HEALTH, HEALTH, "Wrath blood investment", wrath ? d.permanentHP() : 0);
         if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
         modifier(p, Attributes.ATTACK_DAMAGE, ATTACK, "Wrath blood fury", wrath ?
-                WrathMath.attack(p.getHealth(), p.getMaxHealth(), WrathConfig.ATTACK_PER_HP.get(), WrathConfig.ATTACK_PER_MISSING_HP.get()) : 0);
+                WrathMath.attack(p.getHealth(), p.getMaxHealth(), WrathConfig.ATTACK_COEFFICIENT.get()) : 0);
         modifier(p, WrathRegistry.CAPACITY.get(), CAPACITY, "Wrath blood capacity", wrath ?
                 p.getMaxHealth() * WrathConfig.CAPACITY_PER_HP.get() : 0);
         modifier(p, WrathRegistry.EXTRACTION.get(), EXTRACTION, "Wrath blood extraction",
-                wrath ? WrathConfig.LIFESTEAL.get() : 0);
+                wrath ? WrathMath.missingFraction(p.getHealth(), p.getMaxHealth()) * WrathConfig.LIFESTEAL.get()
+                        + (d.frenzy(now(p)) ? d.frenzyLifesteal() : 0) : 0);
         // Inactive characters retain saved blood and investments for a future awakening.
         if (wrath) d.setBlood(d.blood(), capacity(p));
     }
@@ -88,18 +96,23 @@ public final class WrathEvents {
     public static void tick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer p)) return;
         WrathData d = WrathData.of(p);
+        if (p.isAlive()) WrathWeapon.restore(p);
         if (!active(p)) {
-            if (SinData.selected(p) != SinData.NaturalSin.NONE && d.trialActive()) d.clearTrial();
+            if (SinData.selected(p) != SinData.NaturalSin.NONE) { d.clearTrial(); d.guarantee(false); }
+            d.slash(false);
+            d.endFrenzy();
             return;
         }
+        if (owned(p, p.getMainHandItem())) p.getMainHandItem().getOrCreateTag().putBoolean("Unbreakable", true);
+        if (!owned(p, p.getMainHandItem())) d.slash(false);
         refresh(p);
         if (playable(p)) {
             float before = p.getHealth();
-            double drain = WrathMath.drain(before, p.getMaxHealth(), WrathConfig.SELF_DRAIN_PER_SECOND / 20.0);
+            double drain = WrathMath.drain(before, p.getMaxHealth(), WrathMath.drainFraction(d.level(1)));
             if (drain > 0) {
                 // Direct health conversion: no damage event, no absorption, no lethal hit.
                 p.setHealth((float) Math.max(1, before - drain));
-                d.addBlood(before - p.getHealth(), capacity(p));
+                d.addBlood((before - p.getHealth()) * WrathMath.MB_PER_HP, capacity(p));
             }
             refresh(p);
         }
@@ -122,8 +135,9 @@ public final class WrathEvents {
                 || !playable(p) || event.getEntity() == p || !event.getEntity().isAlive()
                 || event.getAmount() <= 0 || !Float.isFinite(event.getAmount())) return;
         refresh(p);
-        WrathData.of(p).addBlood(WrathMath.gain(event.getAmount(),
-                value(p, WrathRegistry.EXTRACTION.get())), capacity(p));
+        // Actual HP healing only; the continuous drain later converts it to blood.
+        double healing = WrathMath.gain(event.getAmount(), value(p, WrathRegistry.EXTRACTION.get()));
+        if (healing > 0) p.heal((float) Math.min(healing, Math.max(0, p.getMaxHealth() - p.getHealth())));
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -136,9 +150,18 @@ public final class WrathEvents {
             // Final damage is after normal mitigation and absorption. Never rescue /kill.
             if (event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
             refresh(p);
-            var result = WrathMath.protect(hp, event.getAmount(), d.blood(), WrathConfig.LETHAL_COST.get());
+            long now = now(p);
+            if (d.frenzy(now)) event.setAmount((float)(event.getAmount() * (1 - d.frenzyReduction())));
+            var result = WrathMath.protect(hp, event.getAmount(), d.blood(), 2);
             if (result.cost() > 0) d.setBlood(d.blood() - result.cost(), capacity(p));
             if (result.saved()) event.setAmount((float) result.damage());
+            else if (event.getAmount() >= hp && now >= d.frenzyReady()) {
+                // Emergency rescue is once per cooldown, not every blood-funded survival.
+                d.triggerFrenzy(now);
+                event.setAmount(Math.max(0, hp - 1));
+                p.displayClientMessage(Component.literal("WRATH FRENZY!").withStyle(ChatFormatting.RED), true);
+                sync(p);
+            }
             return;
         }
 
@@ -160,7 +183,10 @@ public final class WrathEvents {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void death(LivingDeathEvent event) {
-        if (event.getEntity() instanceof ServerPlayer dead) WrathData.of(dead).clearTrial();
+        if (event.getEntity() instanceof ServerPlayer dead) {
+            WrathData state = WrathData.of(dead);
+            state.clearTrial(); state.slash(false); state.endFrenzy();
+        }
         if (!(event.getSource().getEntity() instanceof ServerPlayer p) || !playable(p)
                 || SinData.selected(p) != SinData.NaturalSin.NONE) return;
         WrathData d = WrathData.of(p);
@@ -175,6 +201,8 @@ public final class WrathEvents {
         }
         if (!SinData.tryChoose(p, SinData.NaturalSin.WRATH)) return;
         tag.putUUID(OWNER, p.getUUID());
+        tag.putBoolean("Unbreakable", true);
+        d.guarantee(false);
         d.clearTrial();
         SoulEvents.refreshAttributes(p);
         p.displayClientMessage(Component.literal("WRATH AWAKENED. Conflict is your lifeblood.")
@@ -186,8 +214,10 @@ public final class WrathEvents {
         if (!active(p)) return;
         WrathData d = WrathData.of(p);
         ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p),
-                new WrathStatePacket(d.blood(), capacity(p), d.permanentHP(),
-                        WrathConfig.INVEST_COST.get()));
+                new WrathStatePacket(d.blood(), capacity(p), d.permanentHP(), d.slash(),
+                        (int)Math.max(0, d.frenzyUntil()-now(p)), (int)Math.max(0,d.frenzyReady()-now(p)),
+                        new int[]{d.level(1),d.level(2),d.level(3),d.level(4)},
+                        new double[]{d.price(0),d.price(1),d.price(2),d.price(3),d.price(4)}));
     }
 
     @SubscribeEvent
@@ -199,22 +229,29 @@ public final class WrathEvents {
                     p.displayClientMessage(Component.literal("Wrath awakening trial abandoned."), false);
                     return 1;
                 }))
-                .then(Commands.literal("invest").then(Commands.argument("hp", IntegerArgumentType.integer(1))
+                .then(Commands.literal("invest").then(Commands.argument("hearts", IntegerArgumentType.integer(1))
                         .executes(ctx -> invest(ctx.getSource().getPlayerOrException(),
-                                IntegerArgumentType.getInteger(ctx, "hp"))))));
+                                IntegerArgumentType.getInteger(ctx, "hearts"))))));
     }
 
-    private static int invest(ServerPlayer p, int hp) {
+    public static void buy(ServerPlayer p, int id) {
+        if (!active(p) || !playable(p) || id < 0 || id > 4) return;
+        refresh(p);
+        if (WrathData.of(p).buy(id)) refresh(p);
+        sync(p);
+    }
+
+    private static int invest(ServerPlayer p, int hearts) {
         if (!active(p) || !playable(p)) return 0;
         refresh(p);
-        double cost = hp * WrathConfig.INVEST_COST.get();
-        if (!WrathData.of(p).invest(hp, cost)) {
+        double cost = hearts * WrathConfig.HEART_COST.get();
+        if (!WrathData.of(p).invest(hearts, cost)) {
             p.displayClientMessage(Component.literal("Not enough blood for that permanent HP investment."), false);
             return 0;
         }
         refresh(p);
         sync(p);
-        p.displayClientMessage(Component.literal("Wrath: +" + hp + " permanent maximum HP."), false);
+        p.displayClientMessage(Component.literal("Wrath: +" + hearts + " permanent hearts."), false);
         return 1;
     }
 }

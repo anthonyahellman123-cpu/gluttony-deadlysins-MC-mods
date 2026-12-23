@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.15.0 — Wrath Phase 2
+
+- Wrath's Apple: nine-slot recipe and one-time next eligible enchanting-table weapon guarantee.
+- Blood is now mB (50 per heart); migrate stored 0.14.0 blood once. Expose Forge fluid capabilities, optionally use EvilCraft blood.
+- Normal and Frenzy lifesteal heal actual HP; missing HP grants attack damage and normal lifesteal. Upgrade extraction speed, hearts and Frenzy in H.
+- G toggles Blood Slash with the owner's awakened weapon: 2-block forward arc or 15-block piercing flight, 100% attack damage, 50/75 mB per cast.
+- Awakened weapon is unbreakable and retained from actual owner death drops, without recall. Existing item NBT and enchantments preserved.
+- Coin of Mammon becomes edible Apple of Mammon; legacy registry ID, recipe and awakening outcome retained.
+- Update packet protocol to 17; fix held G repeatedly toggling.
+- Expand calculation regression tests. Runtime modpack testing remains necessary.
+
+
 ## 0.14.0 — Wrath Phase 1
 
 - Added natural Sin Wrath, dormant Seed of Wrath enchantment and enemy-bound awakening trial.

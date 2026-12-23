@@ -1,8 +1,8 @@
 # The Roots of Sin
 
-**Current source: 0.14.0 (Wrath Phase 1)** · Minecraft 1.20.1 · Forge 47.4.10 · Java 17
+**Current source: 0.15.0 (Wrath Phase 2)** · Minecraft 1.20.1 · Forge 47.4.10 · Java 17
 
-Awaken one of the Deadly Sins and grow stronger through its own progression system. Gluttony, Pride and Greed are the established paths; Wrath now has its initial blood and survival framework. The remaining Sins and Virtues are not implemented.
+Awaken one of the Deadly Sins and grow stronger through its own progression system. Gluttony, Pride and Greed are the established paths; Wrath has its blood economy, weapon ability and upgrade shop. The remaining Sins and Virtues are not implemented.
 
 ## Controls
 
@@ -10,9 +10,9 @@ Awaken one of the Deadly Sins and grow stronger through its own progression syst
 - **G:** Invoke the selected Gluttony ability, cast Lucifer's Fall as Pride or open the Pouch of Mammon as Greed.
 - Only one natural Sin may be awakened at a time.
 
-## Wrath — Phase 1
+## Wrath — Phase 2
 
-Enchant a compatible weapon with Seed of Wrath, hold it while an enemy brings you from above the critical threshold to below it, then kill that exact enemy while holding the same weapon. Healing is blocked during the trial; `/wrath abandon` cancels it. Once awakened, the H panel and HUD show your blood reserve. `/wrath invest <HP>` spends blood on permanent maximum HP. See [Wrath Phase 1](docs/WRATH_PHASE_1.md) for mechanics, provisional tuning, compatibility and test steps.
+Eat Wrath's Apple to guarantee Seed of Wrath on the next eligible enchanting-table weapon enchant. Complete the existing enemy-bound, no-healing awakening trial. Your chosen weapon becomes unbreakable and soulbound; manually equip it to toggle Blood Slash with G. H opens the blood shop. The blood tank is a Forge fluid handler; sneak-use a compatible fluid container to transfer blood. See [Wrath Phase 2](docs/WRATH_PHASE_2.md) for tuning, migration and tests.
 
 ## Gluttony — Beelzebub
 
@@ -58,7 +58,7 @@ The landing impact uses 25% target maximum HP plus 50% live attack damage. Stage
 
 ## Greed — Mammon
 
-Awaken through the Coin of Mammon. Use the Pouch of Mammon to divest appraised items into Avarice and purchase core, premium and pinnacle upgrades. The Vault holds invested assets for periodic returns; the Coffer consumes items for an appraisal-based payout.
+Eat the Apple of Mammon (legacy item ID coin_of_mammon) to awaken Greed. Use the Pouch of Mammon to divest appraised items into Avarice and purchase core, premium and pinnacle upgrades. The Vault holds invested assets for periodic returns; the Coffer consumes items for an appraisal-based payout.
 
 Appraisals use explicit values, reliable recipe paths and six resource-family fallbacks. Unresolved items are not silently sold or destroyed. The separate customer Market is not implemented in this baseline.
 

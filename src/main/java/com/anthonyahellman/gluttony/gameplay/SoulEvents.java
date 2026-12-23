@@ -78,7 +78,10 @@ public final class SoulEvents {
         PrideData.copy(oldPlayer, newPlayer);
         SinData.copy(oldPlayer, newPlayer);
         com.anthonyahellman.gluttony.wrath.WrathData.copy(oldPlayer, newPlayer);
-        if (event.isWasDeath()) com.anthonyahellman.gluttony.wrath.WrathData.of(newPlayer).clearTrial();
+        if (event.isWasDeath()) {
+            var wrath = com.anthonyahellman.gluttony.wrath.WrathData.of(newPlayer);
+            wrath.clearTrial(); wrath.slash(false); wrath.endFrenzy();
+        }
         event.getOriginal().invalidateCaps();
         applyAttributes(newPlayer, GluttonyData.of(newPlayer));
         PrideProgression.applyAttributes(newPlayer);
