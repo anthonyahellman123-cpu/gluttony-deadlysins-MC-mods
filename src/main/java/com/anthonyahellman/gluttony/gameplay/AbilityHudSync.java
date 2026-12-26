@@ -74,6 +74,7 @@ public final class AbilityHudSync {
                         level, currentSouls, lifetimeSouls, extractedHealth, extractedAttack,
                         nextLevelSouls, auraActive, avarice, prideChargeTicks, prideChargeStage,
                         gluttonyAbility, siphonTargetMode, devourTargetMode, beelzebubTargetMode));
+        if (sin == SinData.NaturalSin.SLOTH) com.anthonyahellman.gluttony.sloth.SlothEvents.sync(player);
         if (sin == SinData.NaturalSin.WRATH) com.anthonyahellman.gluttony.wrath.WrathEvents.sync(player);
         if (sin == SinData.NaturalSin.GREED) sendGreed(player);
         if (sin == SinData.NaturalSin.PRIDE) sendPride(player);
@@ -116,3 +117,4 @@ public final class AbilityHudSync {
                         AvariceAppraisals.serverFamilyPathSnapshot()));
     }
 }
+

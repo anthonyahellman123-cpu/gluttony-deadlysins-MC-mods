@@ -1,14 +1,18 @@
 # The Roots of Sin
 
-**Current source: 0.15.0 (Wrath Phase 2)** · Minecraft 1.20.1 · Forge 47.4.10 · Java 17
+**Current source: 0.16.0 (Sloth Phase 1)** · Minecraft 1.20.1 · Forge 47.4.10 · Java 17
 
-Awaken one of the Deadly Sins and grow stronger through its own progression system. Gluttony, Pride and Greed are the established paths; Wrath has its blood economy, weapon ability and upgrade shop. The remaining Sins and Virtues are not implemented.
+Awaken one of the Deadly Sins and grow stronger through its own progression system. Gluttony, Pride and Greed are the established paths; Wrath has its blood economy, weapon ability and upgrade shop. Sloth now has its initial retaliation and deferred-damage loop. Lust, Envy and Virtues are not implemented.
 
 ## Controls
 
 - **H:** Open the interface for your awakened Sin. Gluttony can select its unlocked abilities and set each ability's target filter to MOBS, BOTH or PLAYERS.
-- **G:** Invoke the selected Gluttony ability, cast Lucifer's Fall as Pride or open the Pouch of Mammon as Greed.
+- **G:** Invoke the selected Gluttony ability, cast Lucifer's Fall as Pride or open the Pouch of Mammon as Greed, toggle Blood Slash as Wrath or taunt as Sloth.
 - Only one natural Sin may be awakened at a time.
+
+## Sloth — Phase 1
+
+Sloth's Apple awakens Sloth (test item; recipe pending). Indirect retaliation kills permanently increase HP, redirection and the deferral cap. Incoming damage is mitigated normally, then shared with its attacker and paid over time. G taunts nearby hostiles; H shows progression. See [Sloth Phase 1](docs/SLOTH_PHASE_1.md) for provisional tuning and runtime checks.
 
 ## Wrath — Phase 2
 

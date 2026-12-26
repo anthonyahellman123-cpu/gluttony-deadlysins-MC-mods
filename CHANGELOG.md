@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.16.0 — Sloth Phase 1
+
+- Add Sloth's Apple, persistent indirect-kill progression, standard maximum-health attribute bonus and configurable taunt.
+- Defer post-mitigation damage across independent hit timers, share a configurable portion with attackers, and use silent nonlethal HP installments.
+- Add a separate debt/health HUD and H overview without replacing vanilla hearts.
+- Add provisional server config, arithmetic tests, and packet protocol 18. Recipe and runtime verification are pending.
+
 ## 0.15.0 — Wrath Phase 2
 
 - Wrath's Apple: nine-slot recipe and one-time next eligible enchanting-table weapon guarantee.

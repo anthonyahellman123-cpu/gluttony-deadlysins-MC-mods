@@ -90,6 +90,7 @@ public final class SinMenuScreen extends Screen {
         else if (sin == 2) renderPride(graphics, left, top, panelWidth);
         else if (sin == 3) renderGreed(graphics, left, top, panelWidth);
         else if (sin == 4) renderWrath(graphics, left, top, panelWidth);
+        else if (sin == 5) renderSloth(graphics, left, top, panelWidth);
         else renderDormant(graphics, left, top, panelWidth);
 
         centered(graphics, "H or Esc to close", width / 2, top + panelHeight - 13, 0xFF7F7468);
@@ -210,6 +211,17 @@ public final class SinMenuScreen extends Screen {
         }
     }
 
+    private void renderSloth(GuiGraphics graphics, int left, int top, int width) {
+        var s = SlothHud.state();
+        int x = left + 20, y = top + 40;
+        graphics.drawString(font, "SLOTH", x, y, 0xFFDBD0B8, false);
+        graphics.drawString(font, "Indirect kills: " + s.kills(), x, y+18, 0xFFE0DDDA, false);
+        graphics.drawString(font, String.format(java.util.Locale.ROOT, "Permanent HP: +%.2f", s.bonusHP()), x, y+32, 0xFFE0DDDA, false);
+        graphics.drawString(font, String.format(java.util.Locale.ROOT, "Deferral cap: %.1fs | Redirect: %.1f%%", s.duration(), s.redirect()*100), x, y+46, 0xFFE0DDDA, false);
+        graphics.drawString(font, String.format(java.util.Locale.ROOT, "Pending: %.2f HP | %.2f HP/s", Math.max(0,s.pending()), s.damagePerSecond()), x, y+60, 0xFFBFC0CC, false);
+        graphics.drawString(font, s.cooldown() > 0 ? "G — Taunt: " + (s.cooldown()+19)/20 + "s" : "G — Taunt ready", x, y+78, 0xFFE0DDDA, false);
+    }
+
     private void renderDormant(GuiGraphics graphics, int left, int top, int width) {
         centered(graphics, "NO NATURAL SIN HAS AWAKENED", left + width / 2, top + 76, 0xFFB4AAA3);
         centered(graphics, "H remains dormant until a Sin claims your soul.", left + width / 2,
@@ -321,3 +333,4 @@ public final class SinMenuScreen extends Screen {
 
     @Override public boolean isPauseScreen() { return false; }
 }
+

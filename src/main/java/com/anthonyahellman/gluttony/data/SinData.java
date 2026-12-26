@@ -12,7 +12,8 @@ public final class SinData {
         GLUTTONY,
         PRIDE,
         GREED,
-        WRATH
+        WRATH,
+        SLOTH
     }
 
     private SinData() {}
@@ -50,3 +51,4 @@ public final class SinData {
         return persistent.getCompound(ROOT);
     }
 }
+

@@ -26,6 +26,9 @@ public final class GluttonyMod {
         net.minecraftforge.fml.ModLoadingContext.get().registerConfig(
                 net.minecraftforge.fml.config.ModConfig.Type.SERVER,
                 com.anthonyahellman.gluttony.wrath.WrathConfig.SPEC);
+        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(
+                net.minecraftforge.fml.config.ModConfig.Type.SERVER,
+                com.anthonyahellman.gluttony.sloth.SlothConfig.SPEC, "roots-of-sin-sloth-server.toml");
         ModNetwork.register();
         modBus.addListener(this::addCreativeTabContents);
     }
@@ -37,6 +40,7 @@ public final class GluttonyMod {
             event.accept(ModItems.PRIDE_SOL);
             event.accept(ModItems.COIN_OF_MAMMON);
             event.accept(ModItems.WRATH_APPLE);
+            event.accept(ModItems.SLOTH_APPLE);
         }
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(ModBlocks.COFFER_OF_AVARICE_ITEM);

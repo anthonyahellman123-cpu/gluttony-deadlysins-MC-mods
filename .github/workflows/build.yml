@@ -25,6 +25,8 @@ jobs:
         run: chmod +x gradlew
       - name: Wrath arithmetic regression
         run: bash tests/wrath-math.sh
+      - name: Sloth arithmetic regression
+        run: bash tests/sloth-math.sh
       - name: Build
         run: ./gradlew build --stacktrace
       - name: Upload mod JAR
@@ -34,3 +36,4 @@ jobs:
           name: RootsOfSin-${{ github.sha }}
           path: build/libs/*.jar
           if-no-files-found: error
+

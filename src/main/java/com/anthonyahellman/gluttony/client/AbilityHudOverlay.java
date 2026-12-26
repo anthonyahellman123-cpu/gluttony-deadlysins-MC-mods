@@ -128,6 +128,11 @@ public final class AbilityHudOverlay {
 
         GuiGraphics graphics = event.getGuiGraphics();
         if (sin <= 0) return;
+        if (sin == 5) {
+            if (event.getOverlay().id().equals(net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.HOTBAR.id()))
+                SlothHud.render(graphics, minecraft);
+            return;
+        }
         if (sin == 4) {
             if (event.getOverlay().id().equals(net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.HOTBAR.id())) {
                 WrathHud.render(graphics, minecraft);
@@ -336,3 +341,4 @@ public final class AbilityHudOverlay {
         graphics.disableScissor();
     }
 }
+

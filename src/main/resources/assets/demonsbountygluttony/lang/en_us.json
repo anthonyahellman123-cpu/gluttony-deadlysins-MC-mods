@@ -14,5 +14,10 @@
   "attribute.demonsbountygluttony.blood_capacity": "Blood Capacity",
   "attribute.demonsbountygluttony.blood_extraction": "Blood Extraction",
   "item.demonsbountygluttony.wrath_apple": "Wrath's Apple",
-  "fluid_type.demonsbountygluttony.blood": "Blood"
+  "fluid_type.demonsbountygluttony.blood": "Blood",
+  "item.demonsbountygluttony.sloth_apple": "Sloth's Apple",
+  "death.attack.sloth_debt": "%1$s succumbed to deferred damage",
+  "death.attack.sloth_debt.player": "%1$s succumbed to damage from %2$s",
+  "death.attack.sloth_retaliation": "%1$s was punished by %2$s",
+  "death.attack.sloth_retaliation.item": "%1$s was punished by %2$s"
 }
