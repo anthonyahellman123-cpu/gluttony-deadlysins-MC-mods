@@ -22,6 +22,8 @@ public final class CoinOfMammonItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        if(player instanceof ServerPlayer trial&&com.anthonyahellman.gluttony.wrath.WrathTrialProtection.sealed(trial)&&!com.anthonyahellman.gluttony.envy.EnvyData.active(trial))return InteractionResultHolder.fail(player.getItemInHand(hand));
+        if(player instanceof ServerPlayer envy && com.anthonyahellman.gluttony.envy.EnvyData.active(envy))return com.anthonyahellman.gluttony.envy.EnvyEvents.canEat(envy,SinData.NaturalSin.GREED)?super.use(level,player,hand):InteractionResultHolder.fail(player.getItemInHand(hand));
         ItemStack stack = player.getItemInHand(hand);
         if (level.isClientSide || !(player instanceof ServerPlayer serverPlayer)) {
             return super.use(level, player, hand);
@@ -43,6 +45,8 @@ public final class CoinOfMammonItem extends Item {
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+        if(entity instanceof ServerPlayer trial&&com.anthonyahellman.gluttony.wrath.WrathTrialProtection.sealed(trial)&&!com.anthonyahellman.gluttony.envy.EnvyData.active(trial))return stack;
+        if(entity instanceof ServerPlayer envy && com.anthonyahellman.gluttony.envy.EnvyData.active(envy)){if(!com.anthonyahellman.gluttony.envy.EnvyEvents.canEat(envy,SinData.NaturalSin.GREED)||!com.anthonyahellman.gluttony.envy.EnvyEvents.accept(envy,SinData.NaturalSin.GREED))return stack;return super.finishUsingItem(stack,level,entity);}
         if (!level.isClientSide && entity instanceof ServerPlayer serverPlayer) {
             if (SinData.selected(serverPlayer) != SinData.NaturalSin.NONE ||
                     !SinData.tryChoose(serverPlayer, SinData.NaturalSin.GREED)) return stack;

@@ -38,8 +38,9 @@ public final class PrideData {
 
     public static PrideData of(ServerPlayer player) {
         CompoundTag persistent = player.getPersistentData();
-        if (!persistent.contains(ROOT)) persistent.put(ROOT, new CompoundTag());
-        return new PrideData(persistent.getCompound(ROOT));
+        String key = com.anthonyahellman.gluttony.envy.EnvyData.active(player) ? ROOT+"Envy" : ROOT;
+        if (!persistent.contains(key)) persistent.put(key,new CompoundTag());
+        return new PrideData(persistent.getCompound(key));
     }
 
     public int count(Trial trial) {
@@ -116,6 +117,7 @@ public final class PrideData {
     }
 
     public static void copy(ServerPlayer oldPlayer, ServerPlayer newPlayer) {
-        newPlayer.getPersistentData().put(ROOT, oldPlayer.getPersistentData().getCompound(ROOT).copy());
+        for(String key:new String[]{ROOT,ROOT+"Envy"})
+            newPlayer.getPersistentData().put(key,oldPlayer.getPersistentData().getCompound(key).copy());
     }
 }

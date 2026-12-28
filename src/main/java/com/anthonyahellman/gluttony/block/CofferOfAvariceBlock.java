@@ -67,6 +67,7 @@ public final class CofferOfAvariceBlock extends BaseEntityBlock {
                                  InteractionHand hand, BlockHitResult hit) {
         if (!level.isClientSide && player instanceof ServerPlayer serverPlayer
                 && level.getBlockEntity(pos) instanceof CofferOfAvariceBlockEntity coffer) {
+            if(com.anthonyahellman.gluttony.envy.EnvyData.active(serverPlayer))return InteractionResult.CONSUME;
             coffer.claimIfUnowned(serverPlayer);
             NetworkHooks.openScreen(serverPlayer, coffer, pos);
         }

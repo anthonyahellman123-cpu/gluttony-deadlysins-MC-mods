@@ -40,22 +40,22 @@ public final class GreedData {
     }
 
     private final CompoundTag tag;
+    private final double yieldScale;
 
-    private GreedData(CompoundTag tag) {
-        this.tag = tag;
+    private GreedData(CompoundTag tag,double yieldScale) {
+        this.tag = tag; this.yieldScale=yieldScale;
     }
 
     public static GreedData of(ServerPlayer player) {
         CompoundTag persistent = player.getPersistentData();
-        if (!persistent.contains(ROOT)) persistent.put(ROOT, new CompoundTag());
-        return new GreedData(persistent.getCompound(ROOT));
+        boolean envy=com.anthonyahellman.gluttony.envy.EnvyData.active(player);String key=envy?ROOT+"Envy":ROOT;
+        if (!persistent.contains(key)) persistent.put(key,new CompoundTag());
+        return new GreedData(persistent.getCompound(key),envy?com.anthonyahellman.gluttony.envy.EnvyData.scale(player,SinData.NaturalSin.GREED):1);
     }
 
     public static void copy(ServerPlayer oldPlayer, ServerPlayer newPlayer) {
         CompoundTag oldPersistent = oldPlayer.getPersistentData();
-        if (oldPersistent.contains(ROOT)) {
-            newPlayer.getPersistentData().put(ROOT, oldPersistent.getCompound(ROOT).copy());
-        }
+        for(String key:new String[]{ROOT,ROOT+"Envy"})if(oldPersistent.contains(key))newPlayer.getPersistentData().put(key,oldPersistent.getCompound(key).copy());
     }
 
     public double avarice() {
@@ -69,7 +69,7 @@ public final class GreedData {
     public void addAvarice(double amount, IncomeSource source) {
         if (amount <= 0.0) return;
         double received = source == IncomeSource.OTHER
-                ? amount : amount * (1.0 + premiumAvariceYield() * 0.05);
+                ? amount : amount * (1.0 + premiumAvariceYield() * 0.05 * yieldScale);
         tag.putDouble(AVARICE, avarice() + received);
         tag.putDouble(LIFETIME_EARNED, lifetimeEarned() + received);
         if (source == IncomeSource.VAULT) tag.putDouble(VAULT_INCOME, vaultIncome() + received);

@@ -122,7 +122,7 @@ public final class GreedEvents {
     @SubscribeEvent
     public static void onMobDrops(LivingDropsEvent event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
-        int level = eligibleLuckLevel(player);
+        double level = eligibleLuckLevel(player);
         if (level <= 0) return;
         Collection<ItemEntity> drops = event.getDrops();
         List<ItemEntity> bonuses = new ArrayList<>();
@@ -136,7 +136,7 @@ public final class GreedEvents {
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
         if (!(event.getPlayer() instanceof ServerPlayer player)
                 || player.isCreative() || !(event.getLevel() instanceof ServerLevel level)) return;
-        int luck = eligibleLuckLevel(player);
+        double luck = eligibleLuckLevel(player);
         if (luck <= 0) return;
         BlockPos pos = event.getPos();
         List<ItemStack> normalDrops = Block.getDrops(event.getState(), level, pos,
@@ -149,12 +149,12 @@ public final class GreedEvents {
         bonuses.forEach(level::addFreshEntity);
     }
 
-    private static int eligibleLuckLevel(ServerPlayer player) {
-        return SinData.selected(player) == SinData.NaturalSin.GREED ? GreedData.of(player).premiumLuck() : 0;
+    private static double eligibleLuckLevel(ServerPlayer player) {
+        return GreedData.of(player).premiumLuck()*(SinData.selected(player)==SinData.NaturalSin.GREED?1:com.anthonyahellman.gluttony.envy.EnvyData.scale(player,SinData.NaturalSin.GREED));
     }
 
     private static void addBonusEntities(ServerPlayer player, ItemStack original, double x, double y, double z,
-                                         int level, Collection<ItemEntity> output) {
+                                         double level, Collection<ItemEntity> output) {
         if (original.isEmpty()) return;
         double exact = original.getCount() * level * 0.20;
         int count = (int) Math.floor(exact);

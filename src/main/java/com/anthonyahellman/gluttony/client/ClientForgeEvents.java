@@ -58,8 +58,8 @@ public final class ClientForgeEvents {
         }
         while (ClientModEvents.SIN_STATS.consumeClick()) {
             if (AbilityHudOverlay.sinId() <= 0) continue;
-            if (minecraft.screen instanceof SinMenuScreen || minecraft.screen instanceof LustScreen) minecraft.setScreen(null);
-            else if (minecraft.screen == null) minecraft.setScreen(AbilityHudOverlay.sinId()==6 ? new LustScreen(LustClient.target(minecraft)) : new SinMenuScreen());
+            if (minecraft.screen instanceof SinMenuScreen || minecraft.screen instanceof LustScreen || minecraft.screen instanceof EnvyScreen) minecraft.setScreen(null);
+            else if (minecraft.screen == null) minecraft.setScreen(AbilityHudOverlay.sinId()==7?new EnvyScreen():AbilityHudOverlay.sinId()==6 ? new LustScreen(LustClient.target(minecraft)) : new SinMenuScreen());
         }
     }
 

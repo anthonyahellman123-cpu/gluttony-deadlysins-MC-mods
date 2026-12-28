@@ -45,6 +45,9 @@ public final class WrathEvents {
     public static boolean active(ServerPlayer p) {
         return SinData.selected(p) == SinData.NaturalSin.WRATH;
     }
+    public static boolean canTrial(ServerPlayer p){
+        return SinData.selected(p)==SinData.NaturalSin.NONE||com.anthonyahellman.gluttony.envy.EnvyData.canAcquire(p,SinData.NaturalSin.WRATH);
+    }
     public static boolean playable(ServerPlayer p) {
         return p.isAlive() && !p.isCreative() && !p.isSpectator();
     }
@@ -98,7 +101,7 @@ public final class WrathEvents {
         WrathData d = WrathData.of(p);
         if (p.isAlive()) WrathWeapon.restore(p);
         if (!active(p)) {
-            if (SinData.selected(p) != SinData.NaturalSin.NONE) { d.clearTrial(); d.guarantee(false); }
+            if (!canTrial(p)) { d.clearTrial(); d.guarantee(false); }
             d.slash(false);
             d.endFrenzy();
             return;
@@ -122,7 +125,7 @@ public final class WrathEvents {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void heal(LivingHealEvent event) {
         if (event.getEntity() instanceof ServerPlayer p
-                && SinData.selected(p) == SinData.NaturalSin.NONE && WrathData.of(p).trialActive()) {
+                && WrathTrialProtection.sealed(p)) {
             // Natural regeneration, potions, lifesteal and other event-based healing are blocked.
             event.setCanceled(true);
         }
@@ -165,7 +168,7 @@ public final class WrathEvents {
             return;
         }
 
-        if (SinData.selected(p) != SinData.NaturalSin.NONE || d.trialActive()
+        if (!canTrial(p) || d.trialActive()
                 || !(event.getSource().getEntity() instanceof LivingEntity attacker) || attacker == p
                 || !attacker.isAlive()) return;
         ItemStack held = p.getMainHandItem();
@@ -184,11 +187,12 @@ public final class WrathEvents {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void death(LivingDeathEvent event) {
         if (event.getEntity() instanceof ServerPlayer dead) {
+            WrathTrialProtection.prepareDeath(dead);
             WrathData state = WrathData.of(dead);
             state.clearTrial(); state.slash(false); state.endFrenzy();
         }
         if (!(event.getSource().getEntity() instanceof ServerPlayer p) || !playable(p)
-                || SinData.selected(p) != SinData.NaturalSin.NONE) return;
+                || !canTrial(p)) return;
         WrathData d = WrathData.of(p);
         if (!d.trialActive() || !d.enemy().equals(event.getEntity().getUUID())) return;
         ItemStack held = p.getMainHandItem();
@@ -199,9 +203,14 @@ public final class WrathEvents {
             p.displayClientMessage(Component.literal("Wrath trial failed: the seeded weapon was not held."), false);
             return;
         }
-        if (!SinData.tryChoose(p, SinData.NaturalSin.WRATH)) return;
-        tag.putUUID(OWNER, p.getUUID());
-        tag.putBoolean("Unbreakable", true);
+        boolean envy=com.anthonyahellman.gluttony.envy.EnvyData.active(p);
+        if(envy){
+            if(!com.anthonyahellman.gluttony.envy.EnvyData.of(p).inherit(SinData.NaturalSin.WRATH))return;
+            tag.remove(WEAPON_ID); // The dormant seed catalyzes the trial, not an artifact.
+        }else{
+            if (!SinData.tryChoose(p, SinData.NaturalSin.WRATH)) return;
+            tag.putUUID(OWNER,p.getUUID());tag.putBoolean("Unbreakable",true);
+        }
         d.guarantee(false);
         d.clearTrial();
         SoulEvents.refreshAttributes(p);

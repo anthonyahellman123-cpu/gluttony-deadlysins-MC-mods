@@ -128,6 +128,10 @@ public final class AbilityHudOverlay {
 
         GuiGraphics graphics = event.getGuiGraphics();
         if (sin <= 0) return;
+        if(sin==7){
+            if(event.getOverlay().id().equals(net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.HOTBAR.id()))graphics.drawString(minecraft.font,"Invidia  "+Integer.bitCount(EnvyScreen.view.getInt("Mask"))+"/6  |  "+Math.round(EnvyScreen.view.getDouble("Effectiveness")*100)+"%",8,8,0xFFA9E9A1,true);
+            return;
+        }
         if (sin == 6) {
             if (event.getOverlay().id().equals(net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.HOTBAR.id())) LustClient.render(graphics, minecraft);
             return;

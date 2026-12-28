@@ -44,6 +44,7 @@ public final class GluttonyMod {
             event.accept(ModItems.WRATH_APPLE);
             event.accept(ModItems.SLOTH_APPLE);
             event.accept(ModItems.LUST_APPLE);
+            event.accept(ModItems.ENVY_APPLE);
         }
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(ModBlocks.COFFER_OF_AVARICE_ITEM);

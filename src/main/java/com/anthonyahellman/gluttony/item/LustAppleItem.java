@@ -15,7 +15,7 @@ public final class LustAppleItem extends Item {
     public LustAppleItem(){super(new Properties().food(new FoodProperties.Builder().nutrition(0).saturationMod(0).alwaysEat().build()));}
     private static boolean eligible(ServerPlayer p){
         var advancement=p.server.getAdvancements().getAdvancement(new ResourceLocation("minecraft","adventure/hero_of_the_village"));
-        return SinData.selected(p)==SinData.NaturalSin.NONE && advancement!=null && p.getAdvancements().getOrStartProgress(advancement).isDone();
+        return ((SinData.selected(p)==SinData.NaturalSin.NONE&&!com.anthonyahellman.gluttony.wrath.WrathTrialProtection.sealed(p)) || com.anthonyahellman.gluttony.envy.EnvyEvents.canEat(p,SinData.NaturalSin.LUST)) && advancement!=null && p.getAdvancements().getOrStartProgress(advancement).isDone();
     }
     @Override public InteractionResultHolder<ItemStack> use(Level l,Player p,InteractionHand hand){
         if(p instanceof ServerPlayer s&&!eligible(s)){
@@ -26,7 +26,9 @@ public final class LustAppleItem extends Item {
     }
     @Override public ItemStack finishUsingItem(ItemStack stack,Level l,LivingEntity e){
         if(e instanceof ServerPlayer p){
-            if(!eligible(p)||!SinData.tryChoose(p,SinData.NaturalSin.LUST))return stack;
+            if(!eligible(p))return stack;
+            if(com.anthonyahellman.gluttony.envy.EnvyData.active(p)){if(!com.anthonyahellman.gluttony.envy.EnvyEvents.accept(p,SinData.NaturalSin.LUST))return stack;return super.finishUsingItem(stack,l,e);}
+            if(!SinData.tryChoose(p,SinData.NaturalSin.LUST))return stack;
             SoulEvents.refreshAttributes(p);AbilityHudSync.send(p);
             p.displayClientMessage(Component.literal("Luxuria awakens. Train a Master villager to recruit your first follower."),false);
         }

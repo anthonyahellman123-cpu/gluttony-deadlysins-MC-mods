@@ -40,6 +40,8 @@ public final class SlothEvents {
         return SinData.selected(player) == SinData.NaturalSin.SLOTH;
     }
 
+    public static boolean isRetaliation(DamageSource source){return source.is(RETALIATION)||source.is(DamageTypes.THORNS);}
+
     private static DamageSource source(ServerPlayer p, ResourceKey<DamageType> type, Entity attacker) {
         var holder = p.serverLevel().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(type);
         return new DamageSource(holder, attacker);
@@ -48,7 +50,16 @@ public final class SlothEvents {
     // LivingDamageEvent sees the residual health damage after armor, effects and absorption.
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void defer(LivingDamageEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || !active(p)) return;
+        if (!(event.getEntity() instanceof ServerPlayer p))return;
+        if(com.anthonyahellman.gluttony.envy.EnvyData.has(p,SinData.NaturalSin.SLOTH)){
+            var incoming=event.getSource();
+            if(!isRetaliation(incoming)&&!incoming.is(DEBT)&&!incoming.is(DamageTypeTags.BYPASSES_INVULNERABILITY)&&incoming.getEntity() instanceof LivingEntity attacker&&attacker!=p&&attacker.isAlive()&&Float.isFinite(event.getAmount())&&event.getAmount()>0){
+                var d=com.anthonyahellman.gluttony.envy.EnvyData.of(p);double share=SlothMath.redirect(d.slothKills(),SlothConfig.REDIRECT_INITIAL.get(),SlothConfig.REDIRECT_PER_KILL.get(),SlothConfig.REDIRECT_MAX.get())*com.anthonyahellman.gluttony.envy.EnvyData.scale(p,SinData.NaturalSin.SLOTH);
+                if(share>0)attacker.hurt(source(p,RETALIATION,p),(float)(event.getAmount()*share));
+            }
+            return; // Envy takes the original hit without deferral or redirection.
+        }
+        if(!active(p))return;
         var incoming = event.getSource();
         if (incoming.is(DEBT) || incoming.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
         double damage = event.getAmount();

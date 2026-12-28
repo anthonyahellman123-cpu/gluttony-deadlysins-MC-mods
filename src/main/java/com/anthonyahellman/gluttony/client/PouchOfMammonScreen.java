@@ -53,9 +53,11 @@ public final class PouchOfMammonScreen extends AbstractContainerScreen<PouchOfMa
         addBuyButton(PouchOfMammonMenu.PREMIUM_LUCK_BUTTON, 154);
         addBuyButton(PouchOfMammonMenu.PREMIUM_UNSHAKABLE_BUTTON, 165);
         addBuyButton(PouchOfMammonMenu.PREMIUM_YIELD_BUTTON, 176);
+        if(AbilityHudOverlay.sinId()!=7){
         addBuyButton(PouchOfMammonMenu.COMPOUND_INTEREST_BUTTON, 207);
         addBuyButton(PouchOfMammonMenu.ASSET_APPRECIATION_BUTTON, 218);
         addBuyButton(PouchOfMammonMenu.CONTRACT_BUTTON, 229);
+        }
     }
 
     @Override
@@ -106,6 +108,7 @@ public final class PouchOfMammonScreen extends AbstractContainerScreen<PouchOfMa
         premiumRow(graphics, ledgerX, top + 176, "AVARICE YIELD", state.premiumYield());
 
         line(graphics, left + 13 + LEFT_CONTENT_INSET, top + 190, left + 221, GOLD);
+        if(AbilityHudOverlay.sinId()!=7){
         graphics.drawString(font, "PINNACLE ASSETS", ledgerX, top + 195, 0xFFFFC761, false);
         pinnacleRow(graphics, ledgerX, top + 207, "COMPOUND INTEREST", state.compoundInterest(),
                 state.compoundInterest() >= 5 ? "MAX" : compactPinnacleCost(state.compoundInterest()));
@@ -115,6 +118,7 @@ public final class PouchOfMammonScreen extends AbstractContainerScreen<PouchOfMa
                 state.contractLevel() >= 5 ? "MAX" : compactCost(GreedData.contractUpgradeCost(state.contractLevel())));
 
         // Pouch inventory and the player's inventory remain visible together.
+        }
         graphics.drawString(font, "DIVEST ASSETS", left + 248, top + 10, BRIGHT_GOLD, false);
         graphics.drawString(font, "YOUR INVENTORY", left + 347, top + 10, 0xFFB7A78F, false);
         for (int row = 0; row < 3; row++) {
@@ -142,7 +146,8 @@ public final class PouchOfMammonScreen extends AbstractContainerScreen<PouchOfMa
                 left + 405, top + 146, 0xFFBFA86D, false);
 
         panel(graphics, left + 236, top + 169, 286, 45, RED);
-        if (state.contractLevel() <= 0) {
+        if(AbilityHudOverlay.sinId()==7){graphics.drawString(font,"Inherited investments: "+Math.round(EnvyScreen.scale()*100)+"% original benefit",left+245,top+178,0xFFB8DAAC,false);}
+        else if (state.contractLevel() <= 0) {
             graphics.drawString(font, "CONTRACT OF MAMMON: NOT OWNED", left + 245, top + 178,
                     0xFFE9B4A9, false);
             graphics.drawString(font, "Acquisition cost: 100,000", left + 245, top + 193,
@@ -187,7 +192,7 @@ public final class PouchOfMammonScreen extends AbstractContainerScreen<PouchOfMa
 
     private void coreRow(GuiGraphics graphics, int x, int y, String name, int owned, double nextCost) {
         graphics.drawString(font, name, x, y, 0xFFE8D8BD, false);
-        double appreciation = 1.0 + GreedClientState.get().assetAppreciation() * 0.10;
+        double appreciation = AbilityHudOverlay.sinId()==7?EnvyScreen.scale():1.0 + GreedClientState.get().assetAppreciation() * 0.10;
         String bonus = name.equals("MAX HEALTH") ? "+" + format(owned * 2.0 * appreciation) + " HP"
                 : name.equals("ATTACK DAMAGE") ? "+" + format(owned * appreciation)
                 : "+" + format(owned * 0.5 * appreciation);

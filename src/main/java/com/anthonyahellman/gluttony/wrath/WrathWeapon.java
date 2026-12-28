@@ -29,7 +29,7 @@ public final class WrathWeapon {
         if (!event.getAdvancement().getId().equals(ENCHANTED) || !(event.getEntity() instanceof ServerPlayer p)) return;
         p.getAdvancements().revoke(event.getAdvancement(), "enchanted");
         WrathData data = WrathData.of(p);
-        if (!data.guarantee() || SinData.selected(p) != SinData.NaturalSin.NONE
+        if (!data.guarantee() || !WrathEvents.canTrial(p)
                 || !(p.containerMenu instanceof EnchantmentMenu menu)) return;
         ItemStack item = menu.getSlot(0).getItem();
         if (!WrathRegistry.eligible(item) || !item.isEnchanted()) return;

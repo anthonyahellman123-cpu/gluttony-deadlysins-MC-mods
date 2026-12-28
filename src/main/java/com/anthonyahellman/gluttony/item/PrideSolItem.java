@@ -22,6 +22,8 @@ public final class PrideSolItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        if(player instanceof ServerPlayer trial&&com.anthonyahellman.gluttony.wrath.WrathTrialProtection.sealed(trial)&&!com.anthonyahellman.gluttony.envy.EnvyData.active(trial))return InteractionResultHolder.fail(player.getItemInHand(hand));
+        if(player instanceof ServerPlayer envy && com.anthonyahellman.gluttony.envy.EnvyData.active(envy))return com.anthonyahellman.gluttony.envy.EnvyEvents.canEat(envy,SinData.NaturalSin.PRIDE)?super.use(level,player,hand):InteractionResultHolder.fail(player.getItemInHand(hand));
         if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
             SinData.NaturalSin selected = SinData.selected(serverPlayer);
             if (selected != SinData.NaturalSin.NONE && selected != SinData.NaturalSin.PRIDE) {
@@ -40,6 +42,8 @@ public final class PrideSolItem extends Item {
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+        if(entity instanceof ServerPlayer trial&&com.anthonyahellman.gluttony.wrath.WrathTrialProtection.sealed(trial)&&!com.anthonyahellman.gluttony.envy.EnvyData.active(trial))return stack;
+        if(entity instanceof ServerPlayer envy && com.anthonyahellman.gluttony.envy.EnvyData.active(envy)){if(!com.anthonyahellman.gluttony.envy.EnvyEvents.canEat(envy,SinData.NaturalSin.PRIDE)||!com.anthonyahellman.gluttony.envy.EnvyEvents.accept(envy,SinData.NaturalSin.PRIDE))return stack;return super.finishUsingItem(stack,level,entity);}
         ItemStack result = super.finishUsingItem(stack, level, entity);
         if (!level.isClientSide && entity instanceof ServerPlayer player
                 && SinData.tryChoose(player, SinData.NaturalSin.PRIDE)) {

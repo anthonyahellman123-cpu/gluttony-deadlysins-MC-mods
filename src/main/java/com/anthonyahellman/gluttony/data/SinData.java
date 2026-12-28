@@ -14,7 +14,8 @@ public final class SinData {
         GREED,
         WRATH,
         SLOTH,
-        LUST
+        LUST,
+        ENVY
     }
 
     private SinData() {}
@@ -33,6 +34,7 @@ public final class SinData {
 
     public static boolean tryChoose(ServerPlayer player, NaturalSin sin) {
         NaturalSin current = selected(player);
+        if(sin!=NaturalSin.WRATH&&com.anthonyahellman.gluttony.wrath.WrathData.of(player).trialActive())return false;
         if (current != NaturalSin.NONE && current != sin) return false;
         root(player).putString(NATURAL_SIN, sin.name());
         return true;

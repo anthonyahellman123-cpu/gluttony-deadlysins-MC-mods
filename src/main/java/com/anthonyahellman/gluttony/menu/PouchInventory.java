@@ -55,7 +55,7 @@ public final class PouchInventory implements Container {
 
     @Override public boolean stillValid(Player player) {
         return player == owner && owner.isAlive()
-                && SinData.selected(owner) == SinData.NaturalSin.GREED;
+                && (SinData.selected(owner)==SinData.NaturalSin.GREED||com.anthonyahellman.gluttony.envy.EnvyData.has(owner,SinData.NaturalSin.GREED));
     }
 
     @Override public void clearContent() {

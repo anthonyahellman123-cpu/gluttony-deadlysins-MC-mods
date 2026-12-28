@@ -6,7 +6,7 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class ModNetwork {
-    private static final String VERSION = "19";
+    private static final String VERSION = "20";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(GluttonyMod.MOD_ID, "main"),
             () -> VERSION,
@@ -52,6 +52,8 @@ public final class ModNetwork {
         CHANNEL.registerMessage(14, SlothStatePacket.class, SlothStatePacket::encode, SlothStatePacket::decode, SlothStatePacket::handle,
                 java.util.Optional.of(net.minecraftforge.network.NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(15, LustActionPacket.class, LustActionPacket::encode, LustActionPacket::decode, LustActionPacket::handle, java.util.Optional.of(net.minecraftforge.network.NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(17,EnvyStatePacket.class,EnvyStatePacket::encode,EnvyStatePacket::decode,EnvyStatePacket::handle,java.util.Optional.of(net.minecraftforge.network.NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(18,EnvyActionPacket.class,EnvyActionPacket::encode,EnvyActionPacket::decode,EnvyActionPacket::handle,java.util.Optional.of(net.minecraftforge.network.NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(16, LustStatePacket.class, LustStatePacket::encode, LustStatePacket::decode, LustStatePacket::handle, java.util.Optional.of(net.minecraftforge.network.NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(11, DevourChargePacket.class,
                 DevourChargePacket::encode, DevourChargePacket::decode,

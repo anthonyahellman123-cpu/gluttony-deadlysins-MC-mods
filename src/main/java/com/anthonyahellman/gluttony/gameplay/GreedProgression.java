@@ -20,27 +20,28 @@ public final class GreedProgression {
     private GreedProgression() {}
 
     public static void applyAttributes(ServerPlayer player) {
-        boolean greed = SinData.selected(player) == SinData.NaturalSin.GREED;
+        boolean greed=SinData.selected(player)==SinData.NaturalSin.GREED;
+        double scale=greed?1:com.anthonyahellman.gluttony.envy.EnvyData.scale(player,SinData.NaturalSin.GREED);
         GreedData data = GreedData.of(player);
-        double appreciation = 1.0 + data.assetAppreciationLevel() * 0.10;
+        double appreciation = 1.0 + (greed?data.assetAppreciationLevel():0) * 0.10;
 
         setModifier(player.getAttribute(Attributes.MAX_HEALTH), HEALTH_ID, "Greed purchased health",
-                greed ? data.coreHealthPurchases() * 2.0 * appreciation : 0.0,
+                (data.coreHealthPurchases() * 2.0 * appreciation)*scale,
                 AttributeModifier.Operation.ADDITION);
         setModifier(player.getAttribute(Attributes.ATTACK_DAMAGE), ATTACK_ID, "Greed purchased attack",
-                greed ? data.coreAttackPurchases() * appreciation : 0.0,
+                (data.coreAttackPurchases() * appreciation)*scale,
                 AttributeModifier.Operation.ADDITION);
         setModifier(player.getAttribute(Attributes.ARMOR), ARMOR_ID, "Greed purchased armor",
-                greed ? data.coreArmorPurchases() * 0.5 * appreciation : 0.0,
+                (data.coreArmorPurchases() * 0.5 * appreciation)*scale,
                 AttributeModifier.Operation.ADDITION);
         setModifier(player.getAttribute(Attributes.MOVEMENT_SPEED), MOVEMENT_ID, "Greed premium movement",
-                greed ? data.premiumMovement() * 0.02 : 0.0,
+                (data.premiumMovement() * 0.02)*scale,
                 AttributeModifier.Operation.MULTIPLY_BASE);
         setModifier(player.getAttribute(Attributes.ATTACK_SPEED), ATTACK_SPEED_ID, "Greed premium attack speed",
-                greed ? data.premiumAttackSpeed() * 0.5 : 0.0,
+                (data.premiumAttackSpeed() * 0.5)*scale,
                 AttributeModifier.Operation.ADDITION);
         setModifier(player.getAttribute(Attributes.KNOCKBACK_RESISTANCE), KNOCKBACK_ID,
-                "Greed premium unshakable", greed ? data.premiumKnockbackResistance() * 0.10 : 0.0,
+                "Greed premium unshakable", (data.premiumKnockbackResistance() * 0.10)*scale,
                 AttributeModifier.Operation.ADDITION);
 
         if (player.getHealth() > player.getMaxHealth()) player.setHealth(player.getMaxHealth());

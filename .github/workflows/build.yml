@@ -29,6 +29,8 @@ jobs:
         run: bash tests/sloth-math.sh
       - name: Lust arithmetic regression
         run: bash tests/lust-math.sh
+      - name: Envy arithmetic regression
+        run: bash tests/envy-math.sh
       - name: Build
         run: ./gradlew build --stacktrace
       - name: Upload mod JAR

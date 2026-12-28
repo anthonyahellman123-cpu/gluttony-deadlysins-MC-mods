@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.18.0 — Envy Phase 1
+
+- Add Apple of Invidia, six permanent passive inheritances, dynamic effectiveness dilution, H statistics and restricted Mammon shop.
+- Integrate separate inherited progression, one defensive follower, and cross-Sin damage/kill exclusions.
+- Add trial-only healing suppression and vanilla inventory/XP preservation for natural and inherited Wrath awakening.
+- Bump network protocol to 20; add Envy arithmetic tests and documented runtime risks. No Virtues.
+
 ## 0.17.0 — Lust Phase 1
 
 - Add Apple of Luxuria with Hero of the Village gate, personal trade credit, four recruit classes and five permanent command ranks.

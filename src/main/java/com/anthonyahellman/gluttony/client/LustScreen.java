@@ -68,7 +68,7 @@ public final class LustScreen extends Screen {
             boolean loaded=e.getBoolean("Loaded"),combat=e.getBoolean("Combat");
             actions[0].active=actions[1].active=actions[2].active=loaded&&!combat;
             actions[3].active=state!=0;actions[4].active=(loaded||state!=0)&&!combat;
-            actions[5].visible=state==1;actions[5].active=!combat;
+            actions[5].visible=state==1&&AbilityHudOverlay.sinId()!=7;actions[5].active=!combat;
             actions[6].visible=confirmation!=null;actions[4].setMessage(Component.literal(confirmation!=null?"Confirm death":"Dismiss"));
             ListTag list=e.getList("Gear",Tag.TAG_COMPOUND);
             for(int i=0;i<gear.length;i++){

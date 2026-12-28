@@ -70,7 +70,9 @@ public final class PouchOfMammonMenu extends AbstractContainerMenu {
     public boolean clickMenuButton(Player player, int id) {
         if (!(player instanceof ServerPlayer serverPlayer)
                 || !(pouch instanceof PouchInventory inventory)) return false;
-        if (SinData.selected(serverPlayer) != SinData.NaturalSin.GREED) return false;
+        boolean envy=com.anthonyahellman.gluttony.envy.EnvyData.has(serverPlayer,SinData.NaturalSin.GREED);
+        if (SinData.selected(serverPlayer)!=SinData.NaturalSin.GREED&&!envy)return false;
+        if(envy&&id>=COMPOUND_INTEREST_BUTTON)return false;
 
         if (id >= CORE_HEALTH_BUTTON && id <= CONTRACT_BUTTON) {
             return purchase(serverPlayer, inventory.greed(), id);

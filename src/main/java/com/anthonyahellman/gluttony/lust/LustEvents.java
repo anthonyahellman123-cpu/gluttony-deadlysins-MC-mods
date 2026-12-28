@@ -35,7 +35,7 @@ public final class LustEvents {
     private static final String TRADE="RootsOfSinTradeCredit", PARK="ParkedHeld", VESSEL_TOKEN="LustVesselToken";
     public static final int DEFEND=0, ATTACK=1, ATTACK_ALL=2, PASSIVE=3;
     private LustEvents(){}
-    public static boolean active(ServerPlayer p){return SinData.selected(p)==SinData.NaturalSin.LUST;}
+    public static boolean active(ServerPlayer p){return SinData.selected(p)==SinData.NaturalSin.LUST||com.anthonyahellman.gluttony.envy.EnvyData.has(p,SinData.NaturalSin.LUST);}
     private static long now(ServerPlayer p){return p.server.overworld().getGameTime();}
     private static void msg(ServerPlayer p,String s){p.displayClientMessage(Component.literal(s),true);}
     private static UUID ownerId(Entity e){return e!=null&&LustEntities.isFollower(e)&&e.getPersistentData().hasUUID(LustData.OWNER)?e.getPersistentData().getUUID(LustData.OWNER):null;}
@@ -44,7 +44,7 @@ public final class LustEvents {
         UUID id=ownerId(e);return id!=null&&e.level() instanceof ServerLevel l?l.getServer().getPlayerList().getPlayer(id):null;
     }
     private static CompoundTag record(ServerPlayer p,Entity m){
-        UUID id=followerId(m);if(id==null||!p.getUUID().equals(ownerId(m)))return null;
+        UUID id=followerId(m);if(id==null||!p.getUUID().equals(ownerId(m))||m.getPersistentData().getBoolean("LustEnvy")!=com.anthonyahellman.gluttony.envy.EnvyData.active(p))return null;
         var e=LustData.of(p).entry(id);
         return e!=null&&e.getInt("State")==LustData.DEPLOYED&&e.hasUUID("Entity")&&e.getUUID("Entity").equals(m.getUUID())?e:null;
     }
@@ -113,6 +113,7 @@ public final class LustEvents {
     private static void identity(Mob m,ServerPlayer p,UUID id,CompoundTag e){
         m.getPersistentData().putUUID(LustData.OWNER,p.getUUID());
         m.getPersistentData().putUUID(LustData.ID,id);
+        m.getPersistentData().putBoolean("LustEnvy",com.anthonyahellman.gluttony.envy.EnvyData.active(p));
         m.setCustomName(Component.literal(e.getString("Name")));
         m.setPersistenceRequired();m.setCanPickUpLoot(false);
         for(EquipmentSlot s:EquipmentSlot.values())m.setDropChance(s,0);
@@ -120,11 +121,11 @@ public final class LustEvents {
     private static void refresh(LustData d,CompoundTag e,Mob m){
         int role=e.getInt("Role"),stage=e.getInt("Stage");
         var hp=m.getAttribute(Attributes.MAX_HEALTH);var ad=m.getAttribute(Attributes.ATTACK_DAMAGE);
-        if(hp!=null)hp.setBaseValue(LustMath.health(d.hp(),e.getDouble("HPBonus"),role,stage));
-        if(ad!=null)ad.setBaseValue(LustMath.attack(d.ad(),e.getDouble("ADBonus"),stage)*LustMath.adScale(role));
+        if(hp!=null)hp.setBaseValue(LustMath.health(d.hp(),e.getDouble("HPBonus")*d.scale(),role,stage));
+        if(ad!=null)ad.setBaseValue(LustMath.attack(d.ad(),e.getDouble("ADBonus")*d.scale(),stage)*LustMath.adScale(role));
         if(m.getHealth()>m.getMaxHealth())m.setHealth(m.getMaxHealth());
     }
-    private static double innateAD(LustData d,CompoundTag e){return LustMath.attack(d.ad(),e.getDouble("ADBonus"),e.getInt("Stage"));}
+    private static double innateAD(LustData d,CompoundTag e){return LustMath.attack(d.ad(),e.getDouble("ADBonus")*d.scale(),e.getInt("Stage"));}
 
     // Position candidates are loaded, supported, dry, collision-free and unoccupied.
     private static boolean place(Mob m,ServerLevel l,BlockPos around){
@@ -210,6 +211,7 @@ public final class LustEvents {
         if(!active(p)||!p.isAlive()||p.isSpectator())return;
         LustData d=LustData.of(p);
         if(op==0){recruit(p,slot,arg);return;}
+        if(d.envy()&&(op==1||op==2||op==9))return; // Envy is always defensive, no vessel.
         if(op==1){
             if(arg<0||arg>3)return;
             Entity target=p.serverLevel().getEntity(slot);
@@ -373,6 +375,7 @@ public final class LustEvents {
         if(!(event.getEntity() instanceof Mob m)||m.level().isClientSide||!LustEntities.isFollower(m)||m.tickCount%20!=0)return;
         ServerPlayer p=owner(m);
         if(p==null||!active(p)||!p.isAlive()){m.getNavigation().stop();m.setTarget(null);return;}
+        if(m.getPersistentData().getBoolean("LustEnvy")!=com.anthonyahellman.gluttony.envy.EnvyData.active(p)){m.getNavigation().stop();m.setTarget(null);return;}
         if(record(p,m)==null)m.discard(); // stale physical incarnation, never duplicate the roster
     }
 
@@ -460,7 +463,7 @@ public final class LustEvents {
         for(UUID id:d.ids()){
             CompoundTag e=d.entry(id),row=new CompoundTag();Mob m=loaded(p,e);
             row.putUUID("Id",id);row.putInt("Slot",e.getInt("Slot"));row.putString("Name",e.getString("Name"));row.putInt("Stage",e.getInt("Stage"));row.putInt("Role",e.getInt("Role"));
-            row.putInt("State",e.getInt("State"));row.putDouble("HPBonus",e.getDouble("HPBonus"));row.putDouble("ADBonus",e.getDouble("ADBonus"));
+            row.putInt("State",e.getInt("State"));row.putDouble("HPBonus",e.getDouble("HPBonus")*d.scale());row.putDouble("ADBonus",e.getDouble("ADBonus")*d.scale());
             row.putBoolean("Loaded",m!=null);row.putBoolean("Combat",inCombat(p,e));
             row.putDouble("Health",m!=null?m.getHealth():e.getInt("State")!=0?e.getCompound("Snapshot").getFloat("Health"):0);
             row.putDouble("Max",m!=null?m.getMaxHealth():e.getDouble("StoredMax"));

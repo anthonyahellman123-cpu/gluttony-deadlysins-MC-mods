@@ -23,8 +23,14 @@ public final class PrideEvents {
     @SubscribeEvent
     public static void onLivingHurt(LivingHurtEvent event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
-        if (SinData.selected(player) != SinData.NaturalSin.PRIDE) return;
+        boolean envy=com.anthonyahellman.gluttony.envy.EnvyData.has(player,SinData.NaturalSin.PRIDE);
+        if (SinData.selected(player) != SinData.NaturalSin.PRIDE && !envy) return;
         if (player.getPersistentData().getBoolean(PrideAbility.SLAM_DAMAGE_TAG)) return;
+        if(envy){
+            if(com.anthonyahellman.gluttony.sloth.SlothEvents.isRetaliation(event.getSource()))return;
+            if(BossClassifier.isBoss(event.getEntity()))event.setAmount(event.getAmount()*(float)(1+(.25+PrideData.of(player).bossDamageBonus())*com.anthonyahellman.gluttony.envy.EnvyData.scale(player,SinData.NaturalSin.PRIDE)));
+            return;
+        }
         float multiplier = NON_BOSS_DAMAGE_MULTIPLIER;
         if (BossClassifier.isBoss(event.getEntity())) {
             multiplier = (float) (BOSS_DAMAGE_MULTIPLIER + PrideData.of(player).bossDamageBonus());
@@ -35,8 +41,10 @@ public final class PrideEvents {
     @SubscribeEvent
     public static void onLivingDeath(LivingDeathEvent event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
-        if (SinData.selected(player) != SinData.NaturalSin.PRIDE) return;
+        boolean envy=com.anthonyahellman.gluttony.envy.EnvyData.has(player,SinData.NaturalSin.PRIDE);
+        if (SinData.selected(player) != SinData.NaturalSin.PRIDE && !envy) return;
 
+        if(envy&&com.anthonyahellman.gluttony.sloth.SlothEvents.isRetaliation(event.getSource()))return;
         PrideData.Trial trial = trialFor(event.getEntity());
         if (trial == null) return;
 
@@ -44,7 +52,7 @@ public final class PrideEvents {
         double oldMaximumHealth = player.getMaxHealth();
         boolean newlyCompleted = data.increment(trial);
         PrideProgression.applyAttributes(player);
-        player.heal((float) Math.max(0.0, player.getMaxHealth() - oldMaximumHealth));
+        if(!envy)player.heal((float) Math.max(0.0, player.getMaxHealth() - oldMaximumHealth));
         player.displayClientMessage(Component.literal(String.format("PRIDE TRIAL — %s %d/%d",
                 trial.displayName(), data.count(trial), trial.required())).withStyle(ChatFormatting.GOLD), false);
         if (newlyCompleted) {
@@ -55,8 +63,8 @@ public final class PrideEvents {
         }
         player.displayClientMessage(Component.literal(String.format(
                 "Pride ascends: +%.0f max health | +%.0f attack | %.1f%% boss damage",
-                data.maxHealthBonus(), data.attackDamageBonus(),
-                (BOSS_DAMAGE_MULTIPLIER + data.bossDamageBonus()) * 100.0))
+                data.maxHealthBonus()*(envy?com.anthonyahellman.gluttony.envy.EnvyData.scale(player,SinData.NaturalSin.PRIDE):1), data.attackDamageBonus()*(envy?com.anthonyahellman.gluttony.envy.EnvyData.scale(player,SinData.NaturalSin.PRIDE):1),
+                (envy?1+(.25+data.bossDamageBonus())*com.anthonyahellman.gluttony.envy.EnvyData.scale(player,SinData.NaturalSin.PRIDE):BOSS_DAMAGE_MULTIPLIER+data.bossDamageBonus())*100.0))
                 .withStyle(ChatFormatting.GRAY), false);
         AbilityHudSync.send(player);
     }

@@ -60,6 +60,7 @@ public final class GreedsVaultBlock extends BaseEntityBlock {
                                            InteractionHand hand, BlockHitResult hit) {
         if (!level.isClientSide && player instanceof ServerPlayer serverPlayer
                 && level.getBlockEntity(pos) instanceof GreedsVaultBlockEntity vault) {
+            if(com.anthonyahellman.gluttony.envy.EnvyData.active(serverPlayer))return InteractionResult.CONSUME;
             vault.claimIfUnowned(serverPlayer);
             if (!vault.isOwner(serverPlayer)) {
                 serverPlayer.displayClientMessage(Component.literal("Greed's Vault recognizes only its owner."), true);

@@ -1,14 +1,18 @@
 # The Roots of Sin
 
-**Current source: 0.17.0 (Lust Phase 1)** · Minecraft 1.20.1 · Forge 47.4.10 · Java 17
+**Current source: 0.18.0 (Envy Phase 1)** · Minecraft 1.20.1 · Forge 47.4.10 · Java 17
 
-Awaken one of the Deadly Sins and grow stronger through its own progression system. Gluttony, Pride and Greed are the established paths; Wrath has its blood economy, weapon ability and upgrade shop. Sloth now has its initial retaliation and deferred-damage loop. Lust adds a persistent follower roster. Envy and Virtues are not implemented.
+Awaken one of the Deadly Sins and grow stronger through its own progression system. Gluttony, Pride and Greed are the established paths; Wrath has its blood economy, weapon ability and upgrade shop. Sloth now has its initial retaliation and deferred-damage loop. Lust adds a persistent follower roster. Envy can inherit the other six Sins at reduced effectiveness. Virtues are not implemented.
 
 ## Controls
 
 - **H:** Open the interface for your awakened Sin. Gluttony can select its unlocked abilities and set each ability's target filter to MOBS, BOTH or PLAYERS.
 - **G:** Invoke the selected Gluttony ability, cast Lucifer's Fall as Pride or open the Pouch of Mammon as Greed, toggle Blood Slash as Wrath, taunt as Sloth, or hold to command Lust’s followers.
 - Only one natural Sin may be awakened at a time.
+
+## Envy — Phase 1
+
+Eat Apple of Invidia, then awaken each other Sin to inherit reduced persistent passives. H opens the inheritance roster; G opens the restricted Mammon shop after inheriting Greed. See [Envy Phase 1](docs/ENVY_PHASE_1.md) for mechanics and runtime checklist.
 
 ## Lust — Phase 1
 

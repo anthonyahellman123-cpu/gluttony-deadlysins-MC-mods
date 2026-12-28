@@ -38,6 +38,7 @@ public record SinAbilityPacket(int action, int chargeTicks) {
                 case GREED -> { if (packet.action == PRESS) openPouch(player); }
                 case WRATH -> { if (packet.action == PRESS) com.anthonyahellman.gluttony.wrath.WrathSlash.toggle(player); }
                 case SLOTH -> { if (packet.action == PRESS) com.anthonyahellman.gluttony.sloth.SlothEvents.taunt(player); }
+                case ENVY -> { if(packet.action==PRESS&&com.anthonyahellman.gluttony.envy.EnvyData.has(player,SinData.NaturalSin.GREED))openPouch(player); }
                 case LUST -> { } // Dedicated hold-wheel packet.
                 case NONE -> { }
             }

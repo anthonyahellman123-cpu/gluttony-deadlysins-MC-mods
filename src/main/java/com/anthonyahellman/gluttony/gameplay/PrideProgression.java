@@ -16,12 +16,12 @@ public final class PrideProgression {
     private PrideProgression() {}
 
     public static void applyAttributes(ServerPlayer player) {
-        boolean pride = SinData.selected(player) == SinData.NaturalSin.PRIDE;
+        double scale=SinData.selected(player)==SinData.NaturalSin.PRIDE?1:com.anthonyahellman.gluttony.envy.EnvyData.scale(player,SinData.NaturalSin.PRIDE);
         PrideData data = PrideData.of(player);
         setModifier(player.getAttribute(Attributes.MAX_HEALTH), HEALTH_ID, "Pride conquered health",
-                pride ? data.maxHealthBonus() : 0.0);
+                data.maxHealthBonus()*scale);
         setModifier(player.getAttribute(Attributes.ATTACK_DAMAGE), ATTACK_ID, "Pride conquered attack",
-                pride ? data.attackDamageBonus() : 0.0);
+                data.attackDamageBonus()*scale);
         if (player.getHealth() > player.getMaxHealth()) player.setHealth(player.getMaxHealth());
     }
 

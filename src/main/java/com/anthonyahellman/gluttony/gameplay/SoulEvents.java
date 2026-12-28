@@ -76,7 +76,8 @@ public final class SoulEvents {
         GluttonyData.copy(oldPlayer, newPlayer);
         GreedData.copy(oldPlayer, newPlayer);
         PrideData.copy(oldPlayer, newPlayer);
-        SinData.copy(oldPlayer, newPlayer);
+        SinData.copy(oldPlayer,newPlayer);
+        com.anthonyahellman.gluttony.envy.EnvyData.copy(oldPlayer,newPlayer);
         com.anthonyahellman.gluttony.lust.LustData.copy(oldPlayer, newPlayer);
         com.anthonyahellman.gluttony.sloth.SlothData.copy(oldPlayer, newPlayer, event.isWasDeath());
         com.anthonyahellman.gluttony.wrath.WrathData.copy(oldPlayer, newPlayer);
@@ -90,6 +91,7 @@ public final class SoulEvents {
         GreedProgression.applyAttributes(newPlayer);
         com.anthonyahellman.gluttony.wrath.WrathEvents.refresh(newPlayer);
         com.anthonyahellman.gluttony.sloth.SlothEvents.refresh(newPlayer);
+        com.anthonyahellman.gluttony.envy.EnvyEvents.refresh(newPlayer);
         AbilityHudSync.send(newPlayer);
     }
 
@@ -101,6 +103,7 @@ public final class SoulEvents {
             GreedProgression.applyAttributes(player);
         com.anthonyahellman.gluttony.wrath.WrathEvents.refresh(player);
         com.anthonyahellman.gluttony.sloth.SlothEvents.refresh(player);
+        com.anthonyahellman.gluttony.envy.EnvyEvents.refresh(player);
             AbilityHudSync.send(player);
             AbilityHudSync.sendAppraisals(player);
         }
@@ -114,6 +117,7 @@ public final class SoulEvents {
             GreedProgression.applyAttributes(player);
         com.anthonyahellman.gluttony.wrath.WrathEvents.refresh(player);
         com.anthonyahellman.gluttony.sloth.SlothEvents.refresh(player);
+        com.anthonyahellman.gluttony.envy.EnvyEvents.refresh(player);
             AbilityHudSync.send(player);
         }
     }
@@ -124,6 +128,7 @@ public final class SoulEvents {
         GreedProgression.applyAttributes(player);
         com.anthonyahellman.gluttony.wrath.WrathEvents.refresh(player);
         com.anthonyahellman.gluttony.sloth.SlothEvents.refresh(player);
+        com.anthonyahellman.gluttony.envy.EnvyEvents.refresh(player);
     }
 
     private static void applyAttributes(ServerPlayer player, GluttonyData data) {

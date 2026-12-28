@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 public final class WrathAppleItem extends Item {
     public WrathAppleItem() { super(new Properties().food(new FoodProperties.Builder().nutrition(0).saturationMod(0).alwaysEat().build())); }
     private static boolean allowed(ServerPlayer p) {
-        return SinData.selected(p) == SinData.NaturalSin.NONE && !WrathData.of(p).guarantee() && !WrathData.of(p).trialActive();
+        return com.anthonyahellman.gluttony.wrath.WrathEvents.canTrial(p) && !WrathData.of(p).guarantee() && !WrathData.of(p).trialActive();
     }
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player p, InteractionHand hand) {
         if (p instanceof ServerPlayer server && !allowed(server)) return InteractionResultHolder.fail(p.getItemInHand(hand));

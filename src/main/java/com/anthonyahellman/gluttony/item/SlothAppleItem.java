@@ -20,6 +20,8 @@ public final class SlothAppleItem extends Item {
     }
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        if(player instanceof ServerPlayer trial&&com.anthonyahellman.gluttony.wrath.WrathTrialProtection.sealed(trial)&&!com.anthonyahellman.gluttony.envy.EnvyData.active(trial))return InteractionResultHolder.fail(player.getItemInHand(hand));
+        if(player instanceof ServerPlayer envy && com.anthonyahellman.gluttony.envy.EnvyData.active(envy))return com.anthonyahellman.gluttony.envy.EnvyEvents.canEat(envy,SinData.NaturalSin.SLOTH)?super.use(level,player,hand):InteractionResultHolder.fail(player.getItemInHand(hand));
         if (player instanceof ServerPlayer p && SinData.selected(p) != SinData.NaturalSin.NONE) {
             p.displayClientMessage(Component.literal("Your soul is already claimed."), true);
             return InteractionResultHolder.fail(player.getItemInHand(hand));
@@ -28,6 +30,8 @@ public final class SlothAppleItem extends Item {
     }
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+        if(entity instanceof ServerPlayer trial&&com.anthonyahellman.gluttony.wrath.WrathTrialProtection.sealed(trial)&&!com.anthonyahellman.gluttony.envy.EnvyData.active(trial))return stack;
+        if(entity instanceof ServerPlayer envy && com.anthonyahellman.gluttony.envy.EnvyData.active(envy)){if(!com.anthonyahellman.gluttony.envy.EnvyEvents.canEat(envy,SinData.NaturalSin.SLOTH)||!com.anthonyahellman.gluttony.envy.EnvyEvents.accept(envy,SinData.NaturalSin.SLOTH))return stack;return super.finishUsingItem(stack,level,entity);}
         if (entity instanceof ServerPlayer p) {
             if (SinData.selected(p) != SinData.NaturalSin.NONE ||
                     !SinData.tryChoose(p, SinData.NaturalSin.SLOTH)) return stack;
