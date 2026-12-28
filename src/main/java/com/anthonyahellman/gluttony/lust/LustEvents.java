@@ -306,7 +306,7 @@ public final class LustEvents {
         ItemStack shield=m.getOffhandItem();if(!(shield.getItem() instanceof ShieldItem))return;
         Vec3 dir=event.getSource().getSourcePosition().subtract(m.position()).normalize();
         if(dir.dot(m.getViewVector(1))<=0)return;
-        m.startUsingItem(InteractionHand.OFF_HAND);
+        // Handle one directional shield block here; do not leave the mob using its shield indefinitely.
         shield.hurtAndBreak(Math.max(1,(int)Math.ceil(event.getAmount())),m,en->en.broadcastBreakEvent(InteractionHand.OFF_HAND));
         event.setCanceled(true);
     }

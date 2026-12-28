@@ -39,11 +39,13 @@ public final class LustEntities {
         @Override protected void registerGoals(){goalSelector.addGoal(0,new FloatGoal(this));}
         @Override protected boolean isSunSensitive(){return false;}
         @Override protected boolean convertsInWater(){return false;}
+        @Override protected boolean shouldDespawnInPeaceful(){return false;}
     }
     public static class FollowerSkeleton extends Skeleton {
         public FollowerSkeleton(EntityType<? extends Skeleton> t,Level l){super(t,l);}
         @Override protected void registerGoals(){goalSelector.addGoal(0,new FloatGoal(this));}
         @Override public void reassessWeaponGoal(){} // the owner-aware controller selects attacks
         @Override public boolean isSunBurnTick(){return false;}
+        @Override protected boolean shouldDespawnInPeaceful(){return false;}
     }
 }
