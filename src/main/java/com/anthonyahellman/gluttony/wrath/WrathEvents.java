@@ -168,7 +168,7 @@ public final class WrathEvents {
             return;
         }
 
-        if (!canTrial(p) || d.trialActive()
+        if (!canTrial(p) || (com.anthonyahellman.gluttony.envy.EnvyData.active(p)&&!com.anthonyahellman.gluttony.envy.EnvyData.of(p).wrathApple()) || d.trialActive()
                 || !(event.getSource().getEntity() instanceof LivingEntity attacker) || attacker == p
                 || !attacker.isAlive()) return;
         ItemStack held = p.getMainHandItem();
@@ -195,6 +195,7 @@ public final class WrathEvents {
                 || !canTrial(p)) return;
         WrathData d = WrathData.of(p);
         if (!d.trialActive() || !d.enemy().equals(event.getEntity().getUUID())) return;
+        if(com.anthonyahellman.gluttony.sloth.SlothEvents.isRetaliation(event.getSource())){d.clearTrial();p.displayClientMessage(Component.literal("Wrath trial failed: retaliation is not a seeded weapon kill."),false);return;}
         ItemStack held = p.getMainHandItem();
         CompoundTag tag = held.getTag();
         if (!seed(held) || tag == null || !tag.hasUUID(WEAPON_ID)
@@ -206,6 +207,7 @@ public final class WrathEvents {
         boolean envy=com.anthonyahellman.gluttony.envy.EnvyData.active(p);
         if(envy){
             if(!com.anthonyahellman.gluttony.envy.EnvyData.of(p).inherit(SinData.NaturalSin.WRATH))return;
+            com.anthonyahellman.gluttony.envy.EnvyData.of(p).wrathApple(false);
             tag.remove(WEAPON_ID); // The dormant seed catalyzes the trial, not an artifact.
         }else{
             if (!SinData.tryChoose(p, SinData.NaturalSin.WRATH)) return;

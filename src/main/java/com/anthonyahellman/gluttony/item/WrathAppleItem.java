@@ -26,6 +26,7 @@ public final class WrathAppleItem extends Item {
         if (entity instanceof ServerPlayer p) {
             if (!allowed(p)) return stack;
             WrathData.of(p).guarantee(true);
+            if(com.anthonyahellman.gluttony.envy.EnvyData.active(p))com.anthonyahellman.gluttony.envy.EnvyData.of(p).wrathApple(true);
             p.displayClientMessage(Component.literal("Your next eligible weapon enchantment will receive the Seed of Wrath."), false);
         }
         return super.finishUsingItem(stack,level,entity);

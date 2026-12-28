@@ -1,6 +1,7 @@
 package com.anthonyahellman.gluttony.lust;
 
 import net.minecraft.nbt.CompoundTag;
+import com.anthonyahellman.gluttony.data.SinData;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
 import java.util.*;

@@ -33,6 +33,8 @@ public final class EnvyData {
     public int level(){return GluttonyData.levelFor(souls());}
     public long slothKills(){return Math.max(0,tag.getLong("SlothKills"));}
     public void slothKill(){if(slothKills()<Long.MAX_VALUE)tag.putLong("SlothKills",slothKills()+1);}
+    public boolean wrathApple(){return tag.getBoolean("WrathApple");}
+    public void wrathApple(boolean value){tag.putBoolean("WrathApple",value);}
     public double blood(){return number("Blood");}
     public double bloodHP(){return number("BloodHP");}
     public boolean buyHeart(){if(blood()<250)return false;tag.putDouble("Blood",blood()-250);add("BloodHP",2);return true;}

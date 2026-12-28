@@ -9,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingExperienceDropEvent;
+import net.minecraftforge.event.entity.living.LivingUseTotemEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.*;
 import net.minecraftforge.fml.common.Mod;
@@ -29,11 +30,15 @@ public final class WrathTrialProtection {
         com.anthonyahellman.gluttony.lust.LustEvents.returnVessel(p);
         var state=new CompoundTag();
         state.put("Items",p.getInventory().save(new ListTag()));
+        state.put("Cursor",p.containerMenu.getCarried().save(new CompoundTag()));
+        p.containerMenu.setCarried(ItemStack.EMPTY);
         state.putInt("Level",p.experienceLevel);state.putInt("Total",p.totalExperience);state.putFloat("Progress",p.experienceProgress);
         p.getPersistentData().put(ESCROW,state);
         // Move actual stacks out before vanilla creates drops, including vanishing-cursed items.
         p.getInventory().clearContent();
     }
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void totem(LivingUseTotemEvent event){if(event.getEntity() instanceof ServerPlayer p&&sealed(p))event.setCanceled(true);}
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void xp(LivingExperienceDropEvent event){
         if(event.getEntity() instanceof ServerPlayer p&&p.getPersistentData().contains(ESCROW))event.setDroppedExperience(0);
@@ -51,6 +56,8 @@ public final class WrathTrialProtection {
             if(index>=0&&target.getInventory().getItem(index).isEmpty())target.getInventory().setItem(index,stack);
             else if(!target.getInventory().add(stack)&&!stack.isEmpty())target.drop(stack,false);
         }
+        ItemStack cursor=ItemStack.of(state.getCompound("Cursor"));
+        if(!cursor.isEmpty()&&!target.getInventory().add(cursor)&&!cursor.isEmpty())target.drop(cursor,false);
         target.experienceLevel=state.getInt("Level");target.totalExperience=state.getInt("Total");target.experienceProgress=state.getFloat("Progress");
         target.getInventory().setChanged();
     }
