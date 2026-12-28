@@ -57,7 +57,10 @@ public final class LustEvents {
         return null;
     }
     private static boolean hostile(LivingEntity e){
-        return e.isAlive()&&!LustEntities.isFollower(e)&&(e instanceof Enemy||e instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon);
+        return e.isAlive()&&hostileType(e);
+    }
+    private static boolean hostileType(LivingEntity e){
+        return !LustEntities.isFollower(e)&&(e instanceof Enemy||e instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon);
     }
     private static boolean validTarget(ServerPlayer p,Mob m,LivingEntity t){
         return t!=null&&hostile(t)&&t.level()==m.level()&&!p.isAlliedTo(t)&&!m.isAlliedTo(t)&&m.distanceToSqr(t)<=1024;
@@ -76,7 +79,7 @@ public final class LustEvents {
 
     // Track trade XP even before awakening. Vanilla Master requires 250 XP.
     @SubscribeEvent public static void trade(TradeWithVillagerEvent event){
-        if(!(event.getEntity() instanceof ServerPlayer p)||!(event.getMerchant() instanceof Villager v)||LustEntities.isFollower(v)||v.getVillagerData().getLevel()>=5)return;
+        if(!(event.getEntity() instanceof ServerPlayer p)||!(event.getAbstractVillager() instanceof Villager v)||LustEntities.isFollower(v)||v.getVillagerData().getLevel()>=5)return;
         CompoundTag tag=v.getPersistentData();
         if(!tag.contains(TRADE,Tag.TAG_COMPOUND))tag.put(TRADE,new CompoundTag());
         var xp=tag.getCompound(TRADE);
@@ -334,8 +337,9 @@ public final class LustEvents {
             return;
         }
         Entity killer=event.getSource().getEntity();ServerPlayer p=owner(killer);
-        if(p==null||!active(p)||record(p,killer)==null||!hostile(victim))return;
-        double h=victim.getMaxHealth();if(h<=0||!Double.isFinite(h))return;
+        if(p==null||!active(p)||record(p,killer)==null||!hostileType(victim))return;
+        double h=victim.getMaxHealth();if(h<=0||!Double.isFinite(h)||victim.getPersistentData().getBoolean("LustKillCredited"))return;
+        victim.getPersistentData().putBoolean("LustKillCredited",true);
         LustData d=LustData.of(p);double hp=h*LustConfig.HP_GAIN.get(),ad=h*LustConfig.AD_GAIN.get();
         d.gain(hp,ad,h);double share=LustMath.individualShare(d.ids().size());
         for(UUID id:d.ids()){var e=d.entry(id);Mob m=loaded(p,e);if(m!=null){d.individual(e,hp*share,ad*share);refresh(d,e,m);}}
