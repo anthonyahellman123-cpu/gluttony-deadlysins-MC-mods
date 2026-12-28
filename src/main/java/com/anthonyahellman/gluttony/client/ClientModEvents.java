@@ -58,6 +58,13 @@ public final class ClientModEvents {
     }
 
     @SubscribeEvent
+    public static void registerLustRenderers(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(com.anthonyahellman.gluttony.lust.LustEntities.VILLAGER.get(), net.minecraft.client.renderer.entity.VillagerRenderer::new);
+        event.registerEntityRenderer(com.anthonyahellman.gluttony.lust.LustEntities.ZOMBIE.get(), net.minecraft.client.renderer.entity.ZombieRenderer::new);
+        event.registerEntityRenderer(com.anthonyahellman.gluttony.lust.LustEntities.SKELETON.get(), net.minecraft.client.renderer.entity.SkeletonRenderer::new);
+    }
+
+    @SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> MenuScreens.register(ModMenus.COFFER_OF_AVARICE.get(),
                 CofferOfAvariceScreen::new));

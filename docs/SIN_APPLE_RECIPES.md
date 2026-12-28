@@ -1,6 +1,6 @@
 # Sin apple recipes — design decisions
 
-**Status:** Documentation only, pending recipe/gameplay changes. Minecraft Forge 1.20.1; current source baseline 0.16.0. All layouts below are shaped 3×3 recipes. Existing item IDs and save compatibility should be preserved when changing recipes.
+**Status:** Confirmed recipes implemented in 0.17.0. Minecraft Forge 1.20.1. All layouts below are shaped 3×3 recipes. Existing item IDs and save compatibility should be preserved when changing recipes.
 
 ## Gluttony — Apple of Gula (existing Cursed Apple)
 
@@ -34,4 +34,4 @@ Awakening: consume the apple with no existing natural Sin and the Hero of the Vi
 
 ## Scope
 
-The desired recipes above are design updates, not live recipes in 0.16.0. No existing Greed, Pride, Wrath or Sloth recipes are changed by this document. Wrath's existing recipe is recorded in [Wrath Phase 2](WRATH_PHASE_2.md); its enchanted golden apple center is an existing exception to the new ordinary-apple convention and is not silently altered. Sloth's crafting recipe and Envy's recipe remain undecided. All Sin fruits should ultimately have an eating animation and unique 32×32 apple artwork using their selected glyphs, with individual Sin palettes. Names shown here are design labels, not instructions to change registered IDs.
+The two recipes above are live in 0.17.0. No existing Greed, Pride, Wrath or Sloth recipes are changed by this document. Wrath's existing recipe is recorded in [Wrath Phase 2](WRATH_PHASE_2.md); its enchanted golden apple center is an existing exception to the new ordinary-apple convention and is not silently altered. Sloth's crafting recipe and Envy's recipe remain undecided. All Sin fruits should ultimately have an eating animation and unique 32×32 apple artwork using their selected glyphs, with individual Sin palettes. Names shown here are design labels, not instructions to change registered IDs.

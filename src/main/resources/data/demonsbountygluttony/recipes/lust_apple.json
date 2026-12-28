@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BNB",
+    "XAX",
+    "RER"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bone"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    },
+    "X": {
+      "item": "minecraft:experience_bottle"
+    },
+    "A": {
+      "item": "minecraft:apple"
+    },
+    "R": {
+      "item": "minecraft:rotten_flesh"
+    },
+    "E": {
+      "item": "minecraft:emerald_block"
+    }
+  },
+  "result": {
+    "item": "demonsbountygluttony:lust_apple",
+    "count": 1
+  }
+}

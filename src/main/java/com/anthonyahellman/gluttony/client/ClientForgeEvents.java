@@ -45,7 +45,9 @@ public final class ClientForgeEvents {
             minecraft.player.setDeltaMovement(movement.x * 0.10, movement.y, movement.z * 0.10);
         }
         boolean down = ClientModEvents.SIN_ABILITY.isDown();
-        if (down && !abilityHeld) {
+        LustClient.tick(minecraft,down);
+        if (AbilityHudOverlay.sinId() == 6) abilityHeld=down;
+        else if (down && !abilityHeld) {
             abilityHeld = true;
             if (minecraft.screen instanceof PouchOfMammonScreen) minecraft.player.closeContainer();
             else if (minecraft.screen == null) {
@@ -56,8 +58,8 @@ public final class ClientForgeEvents {
         }
         while (ClientModEvents.SIN_STATS.consumeClick()) {
             if (AbilityHudOverlay.sinId() <= 0) continue;
-            if (minecraft.screen instanceof SinMenuScreen) minecraft.setScreen(null);
-            else if (minecraft.screen == null) minecraft.setScreen(new SinMenuScreen());
+            if (minecraft.screen instanceof SinMenuScreen || minecraft.screen instanceof LustScreen) minecraft.setScreen(null);
+            else if (minecraft.screen == null) minecraft.setScreen(AbilityHudOverlay.sinId()==6 ? new LustScreen(LustClient.target(minecraft)) : new SinMenuScreen());
         }
     }
 

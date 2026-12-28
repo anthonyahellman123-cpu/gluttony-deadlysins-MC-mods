@@ -1,15 +1,26 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "EFE",
-    "RAR",
-    "EFE"
+    "NNN",
+    "GAG",
+    "RMR"
   ],
   "key": {
-    "E": { "item": "minecraft:fermented_spider_eye" },
-    "F": { "item": "minecraft:rotten_flesh" },
-    "R": { "item": "minecraft:redstone" },
-    "A": { "item": "minecraft:apple" }
+    "N": {
+      "item": "minecraft:nether_star"
+    },
+    "G": {
+      "item": "minecraft:enchanted_golden_apple"
+    },
+    "A": {
+      "item": "minecraft:apple"
+    },
+    "R": {
+      "item": "minecraft:rotten_flesh"
+    },
+    "M": {
+      "item": "minecraft:glistering_melon_slice"
+    }
   },
   "result": {
     "item": "demonsbountygluttony:cursed_apple",

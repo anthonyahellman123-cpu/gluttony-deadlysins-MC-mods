@@ -77,6 +77,7 @@ public final class SoulEvents {
         GreedData.copy(oldPlayer, newPlayer);
         PrideData.copy(oldPlayer, newPlayer);
         SinData.copy(oldPlayer, newPlayer);
+        com.anthonyahellman.gluttony.lust.LustData.copy(oldPlayer, newPlayer);
         com.anthonyahellman.gluttony.sloth.SlothData.copy(oldPlayer, newPlayer, event.isWasDeath());
         com.anthonyahellman.gluttony.wrath.WrathData.copy(oldPlayer, newPlayer);
         if (event.isWasDeath()) {

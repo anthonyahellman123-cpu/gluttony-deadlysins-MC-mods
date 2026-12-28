@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.17.0 — Lust Phase 1
+
+- Add Apple of Luxuria with Hero of the Village gate, personal trade credit, four recruit classes and five permanent command ranks.
+- Add global and individual follower progression, owner-aware combat, life-stage transitions, equipment exchange, and storage/resting.
+- Add H roster, hold-G command wheel and bound Soul Vessel; preserve existing Sin IDs and increment packet protocol to 19.
+- Revise the existing Gula apple recipe to three Nether Stars, two enchanted golden apples, two rotten flesh and one glistering melon. No change to Gluttony scaling.
+- Add configurable trade, combat and progression defaults and arithmetic regression checks. Runtime validation and remaining limitations are tracked in docs/LUST_PHASE_1.md.
+- No Envy or Virtues.
+
 ## 0.16.0 — Sloth Phase 1
 
 - Add Sloth's Apple, persistent indirect-kill progression, standard maximum-health attribute bonus and configurable taunt.

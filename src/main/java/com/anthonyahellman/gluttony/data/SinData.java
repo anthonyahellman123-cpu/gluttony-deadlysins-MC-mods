@@ -13,7 +13,8 @@ public final class SinData {
         PRIDE,
         GREED,
         WRATH,
-        SLOTH
+        SLOTH,
+        LUST
     }
 
     private SinData() {}

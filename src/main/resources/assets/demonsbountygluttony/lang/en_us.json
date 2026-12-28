@@ -19,5 +19,10 @@
   "death.attack.sloth_debt": "%1$s succumbed to deferred damage",
   "death.attack.sloth_debt.player": "%1$s succumbed to damage from %2$s",
   "death.attack.sloth_retaliation": "%1$s was punished by %2$s",
-  "death.attack.sloth_retaliation.item": "%1$s was punished by %2$s"
+  "death.attack.sloth_retaliation.item": "%1$s was punished by %2$s",
+  "item.demonsbountygluttony.lust_apple": "Apple of Luxuria",
+  "item.demonsbountygluttony.soul_vessel": "Soul Vessel",
+  "entity.demonsbountygluttony.lust_villager": "Lust Follower",
+  "entity.demonsbountygluttony.lust_zombie": "Lust Follower (Zombie)",
+  "entity.demonsbountygluttony.lust_skeleton": "Lust Follower (Skeleton)"
 }

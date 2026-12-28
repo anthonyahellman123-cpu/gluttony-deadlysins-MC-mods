@@ -1,6 +1,6 @@
 # Lust (Luxuria / Asmodeus) — design specification
 
-**Status:** Agreed design, pending implementation. Baseline: The Roots of Sin 0.16.0, Minecraft Forge 1.20.1. This document does not describe features already present in the build.
+**Status:** Agreed design (original 0.16.0 baseline). For the 0.17.0 implementation and deviations see [Lust Phase 1](LUST_PHASE_1.md).
 
 The design goal is a tactical squad-management Sin: cultivate followers through investment, preserve them through combat, and develop their individual and collective power. Follow the original rules of one natural Sin per player (future Envy exception) and uncapped overall progression; the follower count itself is capped.
 
